@@ -594,7 +594,7 @@ which means that the energy isn't updated yet! we then assume that $U_m^{n} = \r
       b_1 E_1^{n+1} + c_1 E_2^{n+1} = d_1 - a_1 T_s(t)\\
       a_N E_{N-1}^{n+1} + b_N E_N^{n+1} = d_N
     \end{gather}
-    So that the elements $a_1$ and $c_N$ are ommitted, and their effect is inserted inside the $d$ coefficients to provide the \textbf{reduced matrix equation:}
+    So that the elements $a_1$ and $c_N$ are omitted, and their effect is inserted inside the $d$ coefficients to provide the \textbf{reduced matrix equation:}
     \begin{equation}
     \begin{bmatrix}
     b_1 & c_1 & 0 & \cdots & 0 \\
@@ -721,7 +721,7 @@ which means that the energy isn't updated yet! we then assume that $U_m^{n} = \r
       \end{gathered}
     \end{equation}
     \begin{notebox}[Between code arrays and physical quantities]
-      As stated at the beginning of this subsection, the physical quantities $\rho, \Delta m, D, \sigma$ are all given as arrays for the cell centers (i.e. $\rho_j$ = \texttt{rho[j - 1]}) for $j = 1,...,N$ so assumptions such as \texttt{arr[j-1]} = $f(\rho, \Delta m, D, \sigma)$ just mean direct array assignment!
+      As stated at the beginning of this subsection, the physical quantities $\rho, \Delta m, D, \sigma$ are all given as arrays for the cell centers (i.e. $\rho_j$ = \texttt{rho[j - 1]}) for $j = 1,...,N$ so assignments such as \texttt{arr[j-1]} = $f(\rho, \Delta m, D, \sigma)$ just mean direct array assignment!
     \end{notebox}
   \end{enumerate}
 
