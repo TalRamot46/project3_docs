@@ -1,0 +1,420 @@
+% Paper I of the continuation series (draft written 10-11 Dec 2026).
+% Build: pdflatex paper1; bibtex paper1; pdflatex paper1; pdflatex paper1
+% PoF single-column layout: [aip,pof,reprint,...]
+\documentclass[aip,reprint,english,superscriptaddress]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pf}{p_f}
+\newcommand{\note}[1]{\textcolor{magenta}{\textbf{[#1]}}}
+
+\begin{document}
+\title{Beyond patching: coupled and first-order self-similar solutions of the subsonic Marshak wave}
+
+% Author list copied from the companion paper; to be decided by the authors.
+\author{Tal Ramot}
+\affiliation{Racah Institute of Physics, The Hebrew University, 9190401 Jerusalem, Israel}
+\author{Shay I. Heizler}
+\affiliation{Racah Institute of Physics, The Hebrew University, 9190401 Jerusalem, Israel}
+\author{Menahem Krief}
+\email{menahem.krief@mail.huji.ac.il}
+\affiliation{Racah Institute of Physics, The Hebrew University, 9190401 Jerusalem, Israel}
+
+\begin{abstract}
+The subsonic Marshak wave is usually described by patching two self-similar solutions at the heat front: a radiative ablation wave behind a rigid wall at rest, and a piston-driven shock whose piston sits at the boundary of the unablated material. The pressure is matched at the front, but the motion of the front, its acceleration, and the mass it swallows are ignored, so that the error of the patched solution is not controlled by any small parameter of the theory. We show that the patched solution is the leading term of an expansion in $\eps=m_f/m_s$, the ratio of the ablated to the shocked mass, and that $\eps$ grows or decays as a power of time, $\eps\propto t^{\gamma}$, with $\gamma=a_m-a_{ms}=a_{up}-a_u$, the difference between the growth rates of the two masses or, equivalently, of the piston and ablated velocities. On the critical line $\gamma=0$ in the plane of the drive and density exponents, of which the solution of Garnier \emph{et al.} is one point, the coupled problem---a moving heat front, Lagrangian jump conditions where it swallows shocked matter, and a shocked slab driven at the front---is exactly self-similar for any $\eps$. We construct this solution and show that the error of the patched one is set by the acceleration of the front, $\Pi-1\simeq -a_{up}\eps/(1+a_p)$, not by $\eps$ alone. Off the line, the first-order correction is again self-similar in shape: Menahem's equations linearized about the patched solution, with every time exponent shifted by $\gamma$ and a uniform front-frame body force as the source. Together with a shocked target driven at the moving front, it reduces the error of the shocked mass in gold with a density increasing into the wall from $13\%$ to $2.6\%$ at $2$\,ns and to $0.0\%$ at $10$\,ns, and it accounts for the $10$--$20\%$ excess of the ablation pressure over the patched solution to within $1\%$. Along five points of the gold critical line, rad-hydro simulations select the coupled solution to within $0.5\%$, where the patched solution errs by up to $2.3\%$. The theory carries over unchanged to a binary equation of state, with a stiffer shocked target. There, the patch error grows even though $\eps$ falls, because the swallowing jump grows: in gold with $\omega=-1/2$ and $r_2=0.8$ the error falls from $18\%$ to $0.3\%$. The open problems are a residual $O(\eps^2)$ stretch of the heat front and a systematic over-correction for weakly compressed shocked matter (copper, aluminum, stiff binary equations of state), which both point to the second-order structure of the swallowing front.
+\end{abstract}
+\maketitle
+
+%=====================================================================
+\section{Introduction\label{sec:intro}}
+
+When a radiation bath heats an opaque, high-$Z$ wall, the heat wave that propagates into it is subsonic: the heated matter expands toward the bath, and the ablation pressure drives a shock into the cold wall ahead of the heat front~\cite{pakula1985self,hammer2003consistent,saillard2010principles,lindl2004physics}. Self-similar solutions of this problem are the standard benchmarks for radiation-hydrodynamics codes in this regime~\cite{shussman2015full,heizler2016self,heizler2021radiation,malka2022supersonic,ramot2026generalized}. They were constructed by Shussman and Heizler~\cite{shussman2015full} (S--M below, after the solver of Shussman and Menahem that we use) by patching two separately self-similar solutions at the heat front $m_f(t)$: the ablated region of Pakula and Sigel~\cite{pakula1985self}, solved behind a rigid wall at rest, and a piston-driven shock in the unablated material~\cite{krief2023piston}, with the piston pressure equal to the ablation pressure at the front. The patched solution was generalized in a companion paper~\cite{ramot2026generalized} to power-law density profiles $\rho_0x^{-\omega}$ and used to define six benchmarks in gold, copper and aluminum.
+
+The patched solution is not exact. Its ablated region is computed in the frame of the heat front, so the acceleration of the front is ignored; its shocked region is driven from $m=0$ and then cut at $m_f$, so that the pressure on the shocked side of the front is not the ablation pressure; and the matter that the front swallows carries momentum and has finite density, which the patch ignores. Comparisons with radiation-hydrodynamics simulations show that the resulting error is small when the ablated mass is small compared to the shocked mass, but reaches $13\%$ in the shock position of a gold benchmark whose density increases into the wall~\cite{ramot2026generalized}. A benchmark is only useful if its accuracy is known, so the size of this error, and the way to remove it, is the subject of this paper.
+
+Exact self-similar solutions of the \emph{coupled} problem, in which the ablation and the shock share a single similarity variable, were found by Garnier \emph{et al.}~\cite{garnier2006self} for one value of the drive exponent, $\tau=1/(4+\alpha-2\beta)$, in a uniform medium. Malka and Heizler~\cite{malka2022supersonic} extended that ansatz approximately to other drives. The present work shows that Garnier's solution is one point of a whole \emph{critical line} $\omega^*(\tau)$ in the plane of the drive and density exponents, along which the ratio $\eps=m_f/m_s$ is constant in time and the coupled problem is exactly self-similar for any $\eps$. Off this line $\eps$ is a power of time, and the coupled problem can be expanded about the patched solution in powers of $\eps$; since $\eps\propto t^{\gamma}$, every term of this expansion is again a self-similar profile times a power of time, and is computed from a linear ODE of the same type as the patched solution.
+
+The paper is organized as follows. Section~\ref{sec:patched} recalls the patched solution, introduces $\eps$ and $\gamma$, and identifies the three effects the patch neglects. Section~\ref{sec:front} derives the conditions at a moving, swallowing heat front. Section~\ref{sec:line} constructs the exact coupled solution on the critical line, derives the error law of the patched solution, and compares both with rad-hydro simulations. Section~\ref{sec:first} develops the first-order theory off the line and tests it on the benchmarks of Ref.~\cite{ramot2026generalized}. Section~\ref{sec:binary} extends both to a binary equation of state~\cite{heizler2016self}. Section~\ref{sec:limits} discusses what remains, and Sec.~\ref{sec:conclusion} concludes.
+
+%=====================================================================
+\section{The patched solution and its small parameter\label{sec:patched}}
+
+\subsection{Equations and time exponents}
+
+We use the notation of Ref.~\cite{ramot2026generalized}. In the Lagrangian mass coordinate $m$, the ablated region obeys
+\begin{align}
+\partial_t v-\partial_m u&=0,\qquad \partial_t u+\partial_m p=0,\label{eq:mass_mom}\\
+\partial_t e+p\,\partial_t v&=-\partial_m s,\qquad s=-\frac{c}{3\kappa_R}\partial_m\!\left(aT^4\right),\label{eq:energy}
+\end{align}
+with $e=fT^{\beta}v^{\mu}$, $1/\kappa_R=gT^{\alpha}v^{\lambda}$ and $p=re/v$ ($r=\Gamma-1$). The surface temperature is $T(0,t)=T_0t^{\tau}$ and the surface pressure vanishes. The solution is self-similar in $\xi\propto m\,t^{-a_m}$, and every field scales as a power of time. We write
+\begin{equation}
+m_f\propto t^{a_m},\quad v\propto t^{a_v},\quad u\propto t^{a_u},\quad p\propto t^{a_p}\label{eq:exps}
+\end{equation}
+for the ablated region, with
+\begin{align}
+a_m&=\frac{2+2\lambda-3\mu+\tau\left[2(4+\alpha-\beta)+\beta\lambda-\mu(4+\alpha)\right]}{\Delta},\nonumber\\
+a_v&=\frac{2\left[1-\tau(4+\alpha-2\beta)\right]}{\Delta},\nonumber\\
+a_u&=\frac{\mu-\tau\left[\mu(4+\alpha)-\beta(2+\lambda)\right]}{\Delta},\nonumber\\
+a_p&=\frac{2\tau\left[4+\alpha+\beta\lambda-\mu(4+\alpha)\right]-2(1-\mu)}{\Delta},\label{eq:abl_exps}
+\end{align}
+with $\Delta=4+2\lambda-4\mu$. (In the notation of Ref.~\cite{ramot2026generalized}, $a_m=-c_m$, $a_v=\bar c_v$, $a_u=\bar c_u$, $a_p=\bar c_p$.) None of these exponents contains $\rho_0$ or $\omega$: in mass coordinates the ablated region does not see the initial density of the target~\cite{ramot2026generalized}.
+
+The shocked region, driven by a piston pressure $\propto t^{a_p}$ into the density $\rho_0x^{-\omega}$, has~\cite{krief2023piston}
+\begin{align}
+m_s&\propto t^{a_{ms}},& a_{ms}&=\frac{(a_p+2)(1-\omega)}{2-\omega},\nonumber\\
+u_p&\propto t^{a_{up}},& a_{up}&=\frac{a_p+\omega}{2-\omega},\label{eq:shock_exps}
+\end{align}
+and the shocked specific volume grows as $t^{a_{ms}\omega/(1-\omega)}$.
+
+\subsection{Two identities and the small parameter}
+
+The momentum equation~\eqref{eq:mass_mom} requires $u/t\sim p/m$ in either region. Hence
+\begin{equation}
+a_m+a_u=a_p+1=a_{ms}+a_{up},\label{eq:identity1}
+\end{equation}
+as can also be checked directly from Eqs.~\eqref{eq:abl_exps} and~\eqref{eq:shock_exps}. The patched solution has two mass scales, $m_f$ and $m_s$, and their ratio
+\begin{equation}
+\eps\equiv\frac{m_f}{m_s}\propto t^{\gamma},\qquad \gamma=a_m-a_{ms}=a_{up}-a_u,\label{eq:gamma}
+\end{equation}
+is the only dimensionless group that the patch can depend on. The second form of $\gamma$, which follows from Eq.~\eqref{eq:identity1}, has a direct meaning: $\eps$ grows exactly as fast as the piston velocity outruns the velocity scale of the ablated region. For $\gamma<0$ the patched solution is a late-time attractor and its error decays in time; for $\gamma>0$ it grows. For gold ($\alpha=3/2$, $\beta=8/5$, $\lambda=1/5$, $\mu=7/50$) driven at constant temperature ($\tau=0$), $a_m=33/64$, $a_v=25/48$, $a_u=7/192$ and $a_p=-43/96$, so that $\gamma=-0.260$ for a uniform target, $-133/320$ for $\omega=-1/2$ and $-1/576$ for $\omega=+1/2$ (Tests~1, 4 and~3 of Ref.~\cite{ramot2026generalized}).
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/fig_schematic.pdf}
+\caption{Schematic pressure profiles. (a) The patched solution: the shocked region (red) is the piston solution with the piston at $m=0$ (dashed), cut at $m_f$, where its pressure is below the ablation pressure $p_f$. (b) The coupled solution: the front moves and decelerates or accelerates, which acts as a body force on the ablated region (blue); the shocked slab is driven at $m_f$, and the pressure drops across the swallowing front by $\dot m_f^2V_+$.}
+\label{fig:schematic}
+\end{figure}
+
+\subsection{What the patch neglects}
+
+Three effects distinguish the coupled problem from the patched one (Fig.~\ref{fig:schematic}):
+\begin{enumerate}
+\item \emph{The front-frame body force.} The ablated solution is computed with the front at rest, $\tilde u(\xi_f)=0$. In the laboratory the front moves with the piston velocity $u_f(t)$, which is not constant: in the frame of the front the ablated plasma feels a uniform body force $-\dot u_f=-a_{up}u_f/t$ per unit mass.
+\item \emph{The location of the drive.} The piston solution is driven at $m=0$ and cut at $m_f$. Its pressure at the cut differs from the piston pressure by $\int_0^{m_f}\partial_mp\,\dd m=-\int_0^{m_f}\partial_tu\,\dd m$, so the shocked region is driven by the wrong pressure, and the momentum of the shocked matter that the front swallows is not removed from it.
+\item \emph{The finite density of the swallowed matter.} The ablated solution ends with $\tilde v=0$ at the front, while the shocked matter it swallows has a finite specific volume $V_+$. Conservation of momentum across the front then requires a pressure jump, derived in Sec.~\ref{sec:front}.
+\end{enumerate}
+Each effect is of relative size $\eps$ or smaller, as the next sections show.
+
+%=====================================================================
+\section{The moving, swallowing heat front\label{sec:front}}
+
+At the heat front the ablated solution has $v\to0$ and a divergent specific-volume gradient. The radiative flux vanishes there as a power of the distance to the front~\cite{ramot2026generalized}, so that across a front of negligible thickness only mass and momentum have to be conserved. Let the front sit at $m=m_f(t)$ and sweep the shocked matter at the rate $\dot m_f=a_mm_f/t$. The Lagrangian jump conditions, $\dot m_f[v]=-[u]$ and $\dot m_f[u]=[p]$, with $v_-=0$ on the ablated side, give
+\begin{equation}
+u_-=u_++\dot m_fV_+,\qquad p_-=p_++\dot m_f^{\,2}V_+,\label{eq:jumps}
+\end{equation}
+where the subscripts $\mp$ denote the ablated and the shocked sides and $V_+$ is the specific volume of the swallowed matter. The pressure jump is the momentum flux of the matter that the front accelerates from $u_+$ to $u_-$. Since $p\simeq \dot m_s^2V_s$ behind a strong shock, its relative size is
+\begin{equation}
+\frac{\dot m_f^{\,2}V_+}{p_+}\sim\eps^2\,\frac{V_+}{V_s}.\label{eq:jumpsize}
+\end{equation}
+The ratio $V_+/V_s$ is of order unity on the critical line (Sec.~\ref{sec:line}), but off it the density of the shocked slab vanishes near the piston. Each element of the slab keeps the entropy $A=pV^{\Gamma}$ with which it was shocked, and self-similarity gives $A\propto m^{k_A}$ with
+\begin{equation}
+k_A=\frac{2-\omega+\Gamma\omega}{1-\omega}-\frac{2}{a_{ms}}.\label{eq:kA}
+\end{equation}
+At nearly constant pressure $V\propto m^{k_A/\Gamma}$, which diverges at the piston when $k_A<0$. Then $V_+/V_s\sim\eps^{k_A/\Gamma}$ and the jump scales as $\eps^{2+k_A/\Gamma}$. For gold at $\tau=0$, $k_A=-0.58$ for a uniform target and $k_A=-0.90$ for $\omega=-1/2$, so that the jump scales as $\eps^{1.54}$ and $\eps^{1.28}$ respectively: in the second case it is comparable to the first-order effects and must be kept.
+
+In the laboratory frame the ablated region is unchanged by the motion of the front except through its boundary data at the front. Let the front move with $u_f=U_a\,\mathcal{U}(t)$, where $\mathcal{U}(t)\propto t^{a_u}$ is the velocity scale of the ablated region. Menahem's solver integrates the momentum equation in its differentiated form, so a uniform force drops out of the ODEs and enters only through the asymptotic expansion at the front, which becomes
+\begin{equation}
+\tilde u(\xi_f)\to\tilde u(\xi_f)+U_a,\qquad \tilde p'(\xi_f)\to\tilde p'(\xi_f)-a_uU_a.\label{eq:frontdata}
+\end{equation}
+This is the entire change to the ablated region. With $U_a=0$, and the shocked region driven at $m=0$ without the jump~\eqref{eq:jumps}, the patched solution is recovered.
+
+%=====================================================================
+\section{The exact coupled solution on the critical line\label{sec:line}}
+
+\subsection{The critical line}
+
+Setting $\gamma=0$ in Eq.~\eqref{eq:gamma} gives the critical density exponent
+\begin{equation}
+\omega^*(\tau)=\frac{2\left[1-\tau(4+\alpha-2\beta)\right]}{4+2\lambda-3\mu+\tau\left[\beta(2+\lambda)-\mu(4+\alpha)\right]}.\label{eq:omegastar}
+\end{equation}
+On this line a second identity holds for any material: the specific-volume exponent of the shocked target, $a_{ms}\omega/(1-\omega)$, equals the specific-volume exponent $a_v$ of the ablated region. (Both identities were verified symbolically for general $\alpha,\beta,\lambda,\mu,\tau$.) Every term of the jump conditions~\eqref{eq:jumps} then scales with the same power of time as the pressure or the velocity of either region, the front velocity $u_f\propto t^{a_{up}}$ scales like the ablated velocity, and the coupled problem is exactly self-similar. The initial density $\rho_0$ no longer appears in any exponent; it sets the constant value of $\eps$, in the same way as the parameter $\chi_0\propto\rho_0^{-(2-2\mu+\lambda)}$ of Garnier \emph{et al.}~\cite{garnier2006self}.
+
+Figure~\ref{fig:line} shows $\omega^*(\tau)$ for gold, copper and aluminum. For gold, $\omega^*=100/199$ at $\tau=0$, $\omega^*=96/289$ at the constant-flux drive $\tau=158/1285$ (Test 2 of Ref.~\cite{ramot2026generalized}), and $\omega^*=0$ at $\tau=10/23=1/(4+\alpha-2\beta)$. At that point $a_m=31/23$, which is the front exponent of Garnier \emph{et al.}~\cite{garnier2006self}: their solution is the uniform-density end of the critical line. Test~3 of Ref.~\cite{ramot2026generalized} ($\omega=1/2$) lies almost on the line, which is why the patched solution reproduced it so well; Test~4 ($\omega=-1/2$) lies far below it.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/fig_critical_line.pdf}
+\caption{The critical line $\omega^*(\tau)$, Eq.~\eqref{eq:omegastar}, on which $\eps=m_f/m_s$ is constant and the coupled problem is exactly self-similar. Below the line (shaded, for gold) $\eps$ decays in time. Circles: the five points G1--G5 of the gold line used in Sec.~\ref{subsec:line_sims}; G1 is the solution of Garnier \emph{et al.}~\cite{garnier2006self}. Squares: the benchmarks of Ref.~\cite{ramot2026generalized} (Tests 5 and 6 are copper and aluminum, with their own lines).}
+\label{fig:line}
+\end{figure}
+
+\subsection{The coupled solution}
+
+On the line the problem has three parts.
+
+\emph{Ablated region} ($0<m<m_f$): the solution of Ref.~\cite{ramot2026generalized} with the front data~\eqref{eq:frontdata}. For a given $U_a$, the eigenvalues $(\xi_f,\tilde p_f)$ are found by the same double shooting, from the front to the surface conditions $\tilde p(0)=0$ and $\tilde T(0)=1$.
+
+\emph{Front}: the jump conditions~\eqref{eq:jumps}, with $\dot m_f=a_mm_f/t$.
+
+\emph{Shocked region} ($m_f<m<m_s$): pure hydrodynamics. Each element keeps its shock entropy, so that $A=pV^{\Gamma}=A_s(m/m_s)^{k_A}$ with $k_A=(a_p+\Gamma a_v)/a_m$ (Eq.~\eqref{eq:kA} on the line). Writing $\partial_tf=(a_ff-a_mm\,\partial_mf)/t$ for a field $f\propto t^{a_f}$ of the similarity variable $m/m_s$, the mass and momentum equations at a fixed time become
+\begin{align}
+\frac{\dd p}{\dd m}&=\frac{-a_uu/t+a_mm\,t^{-2}\left(a_v-a_mk_A/\Gamma\right)V}{1-a_m^2m^2V/(\Gamma pt^2)},\nonumber\\
+\frac{\dd u}{\dd m}&=\frac{a_vV-a_mm\,\dd V/\dd m}{t},\nonumber\\
+V&=\left[A_s(m/m_s)^{k_A}/p\right]^{1/\Gamma},\label{eq:slab}
+\end{align}
+integrated from the strong-shock Hugoniot at $m_s$ to $m_f$. The shock mass $m_s$ is found by shooting, so that $p_-=p_++\dot m_f^2V_+$ equals the ablation pressure at the front.
+
+The two parts are coupled through $U_a$, the front velocity $u_-$ of Eq.~\eqref{eq:jumps} in units of $\mathcal{U}(t)$. We iterate $U_a\to$ ablated solution $\to$ shocked slab $\to$ new $U_a$, starting from $U_a=0$. The iteration converges in three or four steps to the $10^{-5}$ accuracy of the ablated shooting. As checks, with $m_f\to0$ and no jump the slab~\eqref{eq:slab} reproduces the piston solution of Ref.~\cite{krief2023piston} to $2\times10^{-10}$ in $m_s$ and the piston velocity, and as $\eps\to0$ the coupled and patched solutions agree to $4\times10^{-5}$.
+
+\subsection{The error of the patched solution}
+
+Table~\ref{tab:scan} compares the coupled and patched solutions at the two ends of the gold line. The most useful number is the pressure step of the patched solution at the cut, $\Pi\equiv p(m_f)/p_f$, which measures effect~2 of Sec.~\ref{sec:patched}. A simple estimate gives it in closed form. In the piston solution, $p(m_f)-p_f=-\int_0^{m_f}\partial_tu\,\dd m\simeq-m_fa_{up}u_p/t$. The impulse balance of the shocked slab, $\dd(\int u\,\dd m)/\dd t=p_f$, with a nearly uniform velocity gives $p_f\simeq(1+a_p)m_su_p/t$. Dividing,
+\begin{equation}
+\Pi-1\simeq-\frac{a_{up}\,\eps}{1+a_p}.\label{eq:Pi}
+\end{equation}
+This estimate holds to within $3\%$ at the Garnier point and $8\%$ at $\tau=0$ for $\eps\le0.3$ (Table~\ref{tab:scan}); it degrades at $\eps\approx0.5$, where the second-order terms take over. It shows that the error of the patch is set by the \emph{acceleration} of the front, $a_{up}$, times $\eps$, not by $\eps$ alone. At $\tau=0$ on the line the front barely accelerates ($a_{up}=a_u=7/192$), and even $\eps\approx0.5$ changes the shock mass by only $0.4\%$, at second order. At the Garnier point ($a_{up}=8/23$) the error is linear in $\eps$, with $m_s$ larger than in the patched solution by about $0.06\,\eps$. Through $m_s\propto p_0^{(1-\omega)/(2-\omega)}$ at fixed time, the change of $m_s$ follows from two pressure changes of opposite sign,
+\begin{equation}
+\frac{\delta m_s}{m_s}\simeq\frac{1-\omega}{2-\omega}\left[\frac{a_{up}\eps}{1+a_p}+\frac{\delta p_+}{p_f}\right],\label{eq:dms}
+\end{equation}
+the removal of the pressure step and the change $\delta p_+$ of the front pressure on the shocked side (the response of the ablated region plus the jump). Along the gold line at $\eps=0.25$ this gives $+1.38\%$, $+0.94\%$ and $+0.15\%$ at G1, G3 and G5, against the exact $+1.48\%$, $+0.91\%$ and $+0.09\%$.
+
+The sign of the error follows from Eq.~\eqref{eq:Pi}. When the front accelerates ($a_{up}>0$) the patch under-drives the shock. When it decelerates ($a_{up}<0$, which at $\tau=0$ is the case for every $\omega<43/96$) the patch over-drives it, which is why the patched shock of Test~4 runs $13\%$ ahead of every simulation~\cite{ramot2026generalized}.
+
+\begin{table}
+\caption{Coupled vs patched solution on the gold critical line at $t=1$\,ns. $\Pi=p(m_f)/p_f$ is the pressure step of the patched solution at the cut, compared with the estimate~\eqref{eq:Pi}.\label{tab:scan}}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+point & $\rho_0$ & $\eps$ & $\dfrac{m_s^{\rm cpl}}{m_s^{\rm pat}}$ & $\dfrac{p_f^{\rm cpl}}{p_f^{\rm pat}}$ & $\Pi-1$ & Eq.~\eqref{eq:Pi}\\
+\hline
+$\tau=\frac{10}{23}$, $\omega^*=0$ & 19.32 & 0.103 & 1.0064 & 0.9915 & $-0.0216$ & $-0.0212$\\
+ & 5 & 0.201 & 1.0120 & 0.9828 & $-0.0426$ & $-0.0417$\\
+ & 2 & 0.316 & 1.0183 & 0.9732 & $-0.0678$ & $-0.0659$\\
+$\tau=0$, $\omega^*=\frac{100}{199}$ & 1 & 0.036 & 1.0004 & 0.9991 & $-0.0023$ & $-0.0023$\\
+ & 0.1 & 0.165 & 1.0012 & 0.9955 & $-0.0101$ & $-0.0109$\\
+ & 0.02 & 0.487 & 0.9960 & 0.9861 & $-0.0248$ & $-0.0320$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Comparison with radiation hydrodynamics\label{subsec:line_sims}}
+
+The simulations use the gray diffusion radiation-hydrodynamics code of Ref.~\cite{ramot2026generalized} in its one-temperature limit (coupling multiplied by $\chi=1000$), with a Dirichlet surface temperature, so that neither the Marshak boundary condition nor the radiative non-equilibrium of the early times enters, a $30$\,K target, and a mesh graded in mass. Because the problem is globally self-similar on the line, a run to a short time on a mesh sized for that time is equivalent to any later time.
+
+At the Garnier point with $\rho_0=2$\,g/cm$^3$ ($\eps=0.32$), the simulation follows the coupled solution (Fig.~\ref{fig:garnier}). Over $0.1$--$0.25$\,ns the shock mass is $1.000$--$1.002$ of the coupled value and $1.018$--$1.021$ of the patched one; the heat front is $1.002$ of the coupled value; and the rms deviation of the pressure profile is $0.5$--$0.8\%$ from the coupled solution against $4.3$--$4.5\%$ from the patched one. Doubling the number of cells changes $m_s$ by $0.08\%$. The remaining $+0.2\%$ is of the size expected from the $O(\eps^2)$ structure of the front and from the definition of the fronts on a smeared mesh.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/fig_garnier_point.pdf}
+\caption{Pressure at the Garnier point ($\tau=10/23$, $\omega=0$, gold, $\rho_0=2$\,g/cm$^3$, $\eps=0.32$). The simulation at $0.25$\,ns is rescaled to $1$\,ns with the exact exponents $m\propto t^{31/23}$, $p\propto t^{16/23}$. Lower panel: simulation over model, averaged in bins.}
+\label{fig:garnier}
+\end{figure}
+
+To test the solution beyond one point we ran five points of the gold line, from G1 (Garnier) to G5 ($\tau=0$, $\omega=100/199$), each with three densities chosen to give $\eps=0.1$, $0.25$ and $0.35$ (Fig.~\ref{fig:line_errors}). The coupled solution gives the shock mass to within $0.5\%$ and the pressure profile to within $0.5$--$1.6\%$ rms at all fifteen points. The patched solution errs by up to $2.3\%$ in $m_s$ and $5.4\%$ in the pressure. Its error is linear in $\eps$, and its slope decreases from G1 to G5 with $a_{up}=a_u$, from $8/23$ to $7/192$, as Eqs.~\eqref{eq:Pi} and~\eqref{eq:dms} predict. Mesh convergence was checked at G1 and G3: from $N=500$ to $2000$ cells $m_s$ changes by less than $0.04\%$.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_line_errors.pdf}
+\caption{Five points G1--G5 of the gold critical line (Fig.~\ref{fig:line}) at three values of $\eps$, against rad-hydro simulations at $0.25$\,ns. (a) Error of the shock mass; (b) rms deviation of the pressure profile. Filled symbols: patched solution; open symbols: coupled solution.}
+\label{fig:line_errors}
+\end{figure*}
+
+%=====================================================================
+\section{First order off the critical line\label{sec:first}}
+
+\subsection{Expansion}
+
+Off the line, $\eps\propto t^{\gamma}$ with $\gamma\neq0$ and the coupled problem is not self-similar. Its first-order correction is. In the frame of the front, the momentum equation of the ablated region acquires the body force $-\dot u_f$. In similarity units this is a uniform force
+\begin{equation}
+g(t)=\frac{a_{up}\,u_p(t)}{\mathcal{U}(t)}\propto t^{a_{up}-a_u}=t^{\gamma},\label{eq:g}
+\end{equation}
+with $u_p$ the piston velocity of the patched solution. Since $g\propto\eps$, we write every similarity profile of the ablated region as
+\begin{equation}
+F(\xi,t)=F_0(\xi)+g(t)F_1(\xi),\qquad F\in\{\tilde v,\tilde u,\tilde p,\tilde s\},\label{eq:expansion}
+\end{equation}
+where $F_0$ is the patched solution. A time derivative acting on $g(t)F_1$ produces $g\,(a+\gamma)F_1$ instead of $g\,aF_1$: with $D_af\equiv af-a_m\xi f'$, the first-order equations are Menahem's equations linearized about $F_0$, with every $D_a$ acting on a first-order field replaced by $D_{a+\gamma}$, and the body force as source:
+\begin{align}
+D_{a_v+\gamma}\tilde v_1&=\tilde u_1',\nonumber\\
+D_{a_u+\gamma}\tilde u_1&=-\tilde p_1'-1,\nonumber\\
+\tfrac1r D_{a_v+a_p+\gamma}(\tilde p\tilde v)_1+(\tilde p\,D_{a_v}\tilde v)_1&=-\tilde s_1',\nonumber\\
+\tilde s_1&=\delta\!\left[-\tilde p^{\,n-1}\tilde v^{q}(\tilde v\tilde p'+k\tilde p\tilde v')\right],\label{eq:first}
+\end{align}
+where $(\cdot)_1$ and $\delta[\cdot]$ denote the parts linear in the first-order fields, $n=(4+\alpha)/\beta$, $k=1-\mu$ and $q=kn+\lambda-1$. The term $(\tilde p\,D_{a_v}\tilde v)_1$ contains $\tilde p_0D_{a_v+\gamma}\tilde v_1+\tilde p_1D_{a_v}\tilde v_0$.
+
+\subsection{Boundary conditions and solution}
+
+The first-order fields start at the front from the derivatives of the asymptotic front solution~\cite{ramot2026generalized} with respect to the eigenvalues, $\partial F_0/\partial\xi_f$ and $\partial F_0/\partial\tilde p_f$, weighted by the unknown shifts $\delta\xi_f$ and $\delta\tilde p_f$ per unit $g$, plus a particular solution of Eqs.~\eqref{eq:first} with zero front data. The two shifts are fixed by the surface conditions at first order, $\tilde p_1=0$ and $\tilde T_1=0$, i.e.\ $\tilde p_1/\tilde p_0+(1-\mu)\tilde v_1/\tilde v_0=0$. Because the surface is a separatrix~\cite{ramot2026generalized}, the conditions are imposed at $\xi_{\min}=10^{-7}\xi_f$; the shifts change by less than $10^{-3}$ of their value between $\xi_{\min}=10^{-4}\xi_f$ and $10^{-7}\xi_f$. The calculation takes a few seconds.
+
+On the critical line ($\gamma=0$) the linear problem must reproduce the slope of the nonlinear coupled solution of Sec.~\ref{sec:line}. It does: $\dd\tilde p_f/\dd g=-0.1027$ against $-0.1008$ at the Garnier point, and $-0.1880$ against $-0.1829$ at $\tau=0$; the nonlinear values are secants over finite $U_a$. The response depends strongly on $\gamma$: for the gold $\tau=0$ wave, $\dd\tilde p_f/\dd g=-0.188$ at $\gamma=0$ and $-0.287$ at $\gamma=-0.416$ (Test~4). This is why no fixed closure of the patch can work across different $\omega$.
+
+Table~\ref{tab:first} lists the first-order constants of the benchmarks of Ref.~\cite{ramot2026generalized}. In all of them the front decelerates ($a_{up}<0$, so $g<0$), which pushes the ablated plasma toward the front in the front frame and raises the ablation pressure, by $+9.7\%$ in Test~4 at $2$\,ns.
+
+\begin{table}
+\caption{First-order constants of the benchmarks of Ref.~\cite{ramot2026generalized}. $\eps$ is the patched value at $2$\,ns; $\delta p_f/p_f=g\,(\dd\tilde p_f/\dd g)/\tilde p_f$ at $2$\,ns.\label{tab:first}}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+test & $\omega$ & $\gamma$ & $a_{up}$ & $\dd\tilde p_f/\dd g$ & $\eps$ & $\delta p_f/p_f$\\
+\hline
+1 (Au) & 0 & $-0.260$ & $-0.224$ & $-0.234$ & 0.070 & $+1.4\%$\\
+2 (Au) & 0 & $-0.187$ & $-0.062$ & $-0.165$ & 0.081 & $+0.3\%$\\
+3 (Au) & $+\frac12$ & $-0.002$ & $+0.035$ & $-0.188$ & 0.005 & $-0.01\%$\\
+4 (Au) & $-\frac12$ & $-0.416$ & $-0.379$ & $-0.287$ & 0.280 & $+9.7\%$\\
+5 (Cu) & 0 & $-0.249$ & $-0.214$ & $-0.205$ & 0.082 & $+1.3\%$\\
+6 (Al) & 0 & $-0.211$ & $-0.211$ & $-0.149$ & 0.161 & $+2.1\%$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{The ablated region against simulations}
+
+Figure~\ref{fig:heat_pressure} compares the pressure of the ablated region with one-temperature simulations of Tests~4 and~1 driven by a Dirichlet surface temperature. In Test~4 the simulated pressure exceeds the patched one by $10$--$23\%$ over $0.4<m/m_f<0.97$. This excess, which had no explanation in the patched picture, is the front-frame body force: the first-order solution reproduces it to $\le1\%$ at $2$--$10$\,ns and to $3\%$ at $1$\,ns, where $\eps=0.37$. In Test~1 the same theory removes a $2$--$3\%$ excess to $\le0.3\%$. The pressure at the heat front itself is a poor probe of either model, because it depends on how the front is located on a smeared mesh; whole profiles must be compared.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_heat_pressure.pdf}
+\caption{Pressure of the ablated region, simulation over model, for Test~4 ($\omega=-1/2$, left) and Test~1 ($\omega=0$, right) at several times. Solid: the patched solution $F_0$; dashed: the first-order solution $F_0+gF_1$.}
+\label{fig:heat_pressure}
+\end{figure*}
+
+\subsection{The shocked region}
+
+Off the line the shocked slab is not self-similar either. A semi-analytic first-order treatment of it requires the linearized piston problem with the piston at $m=m_f$, which is singular at the piston when $k_A<0$ (Sec.~\ref{sec:front}). We therefore integrate the shocked target exactly, with a one-dimensional Lagrangian hydrodynamics code (staggered mesh, artificial viscosity) driven at the moving front:
+\begin{itemize}
+\item the front follows the ablated solution, $m_f(t)$, and the cells it sweeps are removed with their momentum (the swallowed momentum, effect~2 of Sec.~\ref{sec:patched});
+\item the pressure applied to the target is the first-order ablation pressure minus the jump~\eqref{eq:jumps},
+\begin{equation}
+p_b(t)=p_f(t)\left[1+g(t)\frac{\dd\tilde p_f/\dd g}{\tilde p_f}\right]-\dot m_f^{\,2}V_+(t),\label{eq:pb}
+\end{equation}
+with $V_+$ the target's own specific volume at the front.
+\end{itemize}
+The model has no free parameter. It takes about ten seconds with $3000$ cells; the change from $1500$ to $3000$ cells is $\le1.5\%$ at $0.5$\,ns and $\le0.5\%$ after $2$\,ns. An earlier closure of the patch, which drove the target with the rigid (zeroth-order) ablation pressure, converged to a $5.7\%$ error at late times, because it misses the $O(\eps)$ change of the ablation pressure.
+
+Figure~\ref{fig:shock_tests} and Table~\ref{tab:shock} compare the shock mass with one-temperature ($\chi=1000$) simulations of the benchmarks driven by the Marshak bath of Ref.~\cite{ramot2026generalized} from a cold start (Test~2: Dirichlet surface temperature). For gold:
+\begin{itemize}
+\item In Test~4 the error falls from $-13\%$ to $-2.6\%$ at $2$\,ns, and from $-7.9\%$ to $0.0\%$ at $10$\,ns. With a Dirichlet drive the same model gives $-3.7\%$ at $2$\,ns and $-0.5\%$ at $10$\,ns. All three ingredients are needed: without the jump term the error at $2$\,ns is $-10\%$, and with the zeroth-order ablation pressure instead of the first-order one the model shock lags the simulation by $4.5\%$.
+\item In Tests~1 and~2 the error falls from $-1.9\%$ and $-0.4\%$ to $+0.4\%$ and $+0.1\%$ at $2$\,ns, and stays within $0.2\%$ from $5$ to $20$\,ns.
+\end{itemize}
+The residual of the first-order model decays faster than $\eps$. In Test~4 it falls from $2.6\%$ at $\eps=0.28$ to $0.35\%$ at $\eps=0.19$, consistent with the $O(\eps^2)$ order expected of a first-order theory, whereas the error of the patched solution is still $5\%$ at $50$\,ns.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_shock_tests.pdf}
+\caption{Shock mass of the benchmarks of Ref.~\cite{ramot2026generalized}, simulation over model, for (a) gold and (b) copper and aluminum. Solid: patched solution; dashed: first-order model, Eq.~\eqref{eq:pb}. The simulations are one-temperature ($\chi=1000$) cold-start runs with the Marshak bath (Test~2: Dirichlet surface temperature).}
+\label{fig:shock_tests}
+\end{figure*}
+
+\begin{table}
+\caption{Shock mass, simulation over model, for the patched (S--M) and first-order (1st) models.\label{tab:shock}}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+ & \multicolumn{2}{c}{2 ns} & \multicolumn{2}{c}{10 ns} & \multicolumn{2}{c}{50 ns}\\
+test & S--M & 1st & S--M & 1st & S--M & 1st\\
+\hline
+1 (Au) & 0.981 & 1.004 & 0.986 & 1.000 & --- & ---\\
+2 (Au) & 0.997 & 1.001 & --- & --- & --- & ---\\
+4 (Au) & 0.874 & 0.974 & 0.922 & 1.000 & 0.952 & 1.004\\
+5 (Cu) & 0.984 & 1.015 & 0.987 & 1.006 & 0.990 & 1.003\\
+6 (Al) & 0.972 & 1.022 & 0.975 & 1.009 & 0.980 & 1.003\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+For copper and aluminum the first-order model over-corrects at early times: the shock mass is $1.5\%$ and $2.2\%$ below the simulation at $2$\,ns, where the patched solution is $1.6\%$ and $2.8\%$ above it. The residual of the first-order model decays to $0.3\%$ by $50$\,ns, while the error of the patched solution is still $1$--$2\%$. Without the jump term the early residual is smaller ($+0.7\%$ at $2$\,ns in both), so the over-correction is located in the front-side drive. We note that the ablated layers of these two benchmarks are optically thin before about $1$ and $2.7$\,ns~\cite{ramot2026generalized}, so that the Marshak-driven simulation is not in the regime of the one-temperature diffusion model at early times; a Dirichlet run, which would isolate this effect, does not start from a cold copper or aluminum target with this code. We leave this point open.
+
+%=====================================================================
+\section{A binary equation of state\label{sec:binary}}
+
+The benchmarks use one coefficient $r=p/(\rho e)$ in both regions. For real materials the shocked target, at a few eV and near solid density, is much stiffer than the ablated plasma. Heizler, Shussman and Malka~\cite{heizler2016self} therefore used a \emph{binary} equation of state: $r_1$ in the ablated region and $r_2$ in the shocked one, with the same specific energy $e(T,\rho)$. For gold at $T_s=100$\,eV they found $r_2\approx2.1$ against $r_1=0.25$, which corrected the shock velocity of the single-$r$ model by a factor of about two against tabulated-EOS simulations; Heizler \emph{et al.}~\cite{heizler2021radiation} related $r_2$ to the Hugoniot, $r_2=2(D/u_p-1)$, for aluminum. Since each region is self-similar with its own $r$, the patched solution keeps its form, and so does every result of this paper:
+\begin{itemize}
+\item none of the time exponents~\eqref{eq:abl_exps}--\eqref{eq:shock_exps} depends on $r$, so $\gamma$, the critical line~\eqref{eq:omegastar} and the first-order system~\eqref{eq:first} are unchanged;
+\item the shocked region and the jump~\eqref{eq:jumps} use $\Gamma_2=1+r_2$, through the Hugoniot, $k_A$ of Eq.~\eqref{eq:kA}, and the specific volume $V_+$ of the swallowed matter.
+\end{itemize}
+At a fixed piston pressure a stiffer target is less compressed, $V_+/V_0=(\Gamma_2-1)/(\Gamma_2+1)$ behind the shock, and the shock is faster. For the Test~1 drive the patched shock mass grows by factors of $1.158$ and $1.464$ for $r_2=0.8$ and $2.1$, as found in Ref.~\cite{heizler2016self}, and $\eps$ falls from $0.070$ to $0.060$ and $0.048$ at $2$\,ns.
+
+We added the binary equation of state to the rad-hydro code: a cell uses $r_1=0.25$ when its matter temperature exceeds $T_{\rm sw}$ and $r_2$ below it, and the CFL condition uses the larger $\Gamma$. In Test~1 the shocked matter is at $2$--$5$\,eV and the ablated matter above $30$\,eV, and we take $T_{\rm sw}=10$\,eV as Heizler \emph{et al.} did. In Test~4 the low-density target near the surface is shocked to $9$--$18$\,eV, so $T_{\rm sw}=10$\,eV would give part of the shocked region the ablated $r_1$; there we take $T_{\rm sw}=30$\,eV. The runs are one-temperature ($\chi=1000$) with a Dirichlet surface temperature. The simulated shock masses at $2$\,ns grow by factors of $1.158$ and $1.463$ with $r_2$ in Test~1, matching the patched solution.
+
+\begin{table}
+\caption{Binary equation of state ($r_1=0.25$): error of the shock mass at $2$\,ns, $m_s^{\rm sim}/m_s^{\rm model}-1$, for the patched (S--M) and first-order (1st) models, with $\eps$ and the relative size $\dot m_f^2V_+/p_f$ of the jump in the patched solution.\label{tab:binary}}
+\begin{ruledtabular}
+\begin{tabular}{lcccrr}
+test & $r_2$ & $\eps$ & $\dot m_f^2V_+/p_f$ & S--M & 1st\\
+\hline
+1 & 0.25 & 0.070 & 0.002 & $-1.4\%$ & $+0.6\%$\\
+1 & 0.8 & 0.060 & 0.003 & $-1.7\%$ & $+1.0\%$\\
+1 & 2.1 & 0.048 & 0.004 & $-1.4\%$ & $+2.1\%$\\
+4 & 0.25 & 0.280 & 0.019 & $-12.8\%$ & $-3.7\%$\\
+4 & 0.8 & 0.231 & 0.043 & $-17.8\%$ & $+0.3\%$\\
+4 & 2.1 & 0.172 & 0.064 & $-22.3\%$ & $+5.2\%$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_binary.pdf}
+\caption{Binary equation of state: shock mass, simulation over model, for Test~1 (left) and Test~4 (right) with $r_1=0.25$ and three values of $r_2$. Solid: patched solution; dashed: first-order model.}
+\label{fig:binary}
+\end{figure*}
+
+Table~\ref{tab:binary} and Fig.~\ref{fig:binary} show the result. One might expect the patch to improve with a stiffer target, since $\eps$ decreases. It does not. In Test~4 the error of the patched shock grows from $13\%$ to $18\%$ and $22\%$, while $\eps$ falls from $0.28$ to $0.17$. The reason is the swallowing jump. The matter that the front swallows is less compressed, and its specific volume near the piston diverges more weakly ($k_A/\Gamma_2=-0.72$, $-0.60$, $-0.49$), so $\dot m_f^2V_+/p_f$ triples, from $1.9\%$ to $6.4\%$. The pressure step~\eqref{eq:Pi}, linear in $\eps$, is then not the whole error: a stiff shocked target makes the finite-density effect of Sec.~\ref{sec:front} dominant. The first-order model, which contains the jump, reduces the error in Test~4 from $-12.8$, $-17.8$ and $-22.3\%$ to $-3.7$, $+0.3$ and $+5.2\%$. In Test~1 it changes the error from $-1.4$ to $-1.7\%$ into $+0.6$ to $+2.1\%$.
+
+The trend of the first-order residual with $r_2$ in both tests is systematic. The stiffer the shocked matter, the more the first-order model over-corrects, by $+2$--$5\%$ at $r_2=2.1$. The same sign and size were found for copper and aluminum (Sec.~\ref{sec:first}), whose shocked compression ratios, $(\Gamma+1)/(\Gamma-1)=6$ and $7.7$, are lower than that of gold ($9$). This points to the jump term: it is exact for a thin front, but its effective $V_+$ seems to be overestimated when the swallowed matter is weakly compressed. It is the second-order front problem with finite $V_+$ of Sec.~\ref{sec:limits}, which therefore controls both the remaining under-correction of Test~4 at $r_2=0.25$ and the over-correction of stiff targets.
+
+%=====================================================================
+\section{What first order does not explain\label{sec:limits}}
+
+\subsection{The heat-front stretch of Test~4}
+
+The heat front of the Test~4 simulations leads the patched solution: the $T=0.3\,T_s$ crossing is ahead by $16\%$ at $0.5$\,ns, $7\%$ at $1.5$\,ns and $1.2\%$ at $10$\,ns. The first-order theory predicts only $+0.3$ to $+0.9\%$ through $\delta\xi_f$. The lead scales as $\eps^2$, with $(m_f^{\rm sim}/m_f-1)/\eps^2=0.6$--$0.8$ over $0.5$--$50$\,ns (Fig.~\ref{fig:front_lead}). The other benchmarks, with $\eps^2<0.03$, show no lead beyond $1\%$. It is a global stretch of the ablated temperature profile toward the front, largest near the front ($+17\%$ at $T=0.3\,T_s$, $+9\%$ at $0.85\,T_s$ at $0.5$\,ns), and it is quasi-steady: a run started from the patched solution at $0.3$\,ns has the same lead by $1$--$2$\,ns.
+
+Several mechanisms were ruled out: early-time memory (the seeded run); radiative conduction into the shocked target (the net flux across the front is $10^{-4}$--$10^{-5}$ of the surface flux and changes the shock by $<0.1\%$); preheat of the swallowed matter (a one-temperature inner front problem with the shock-heated incoming matter shifts the crossing by $<1\%$ of $m_f$); finite $V_+$ entering as front data of the outer problem (this gives a lag, not a lead, and scales as $\eps$); and the static body force at first and second order (a constant force of Test~4's size shifts the crossings by $-0.4\%$ while raising $p_f$ by $12\%$). What remains is a genuinely second-order effect: the time dependence beyond the $\gamma$-shifted first order, or the coupling of the body force to the finite density of the swallowed matter. Adding the measured lead, $m_f\to m_f(1+0.65\eps^2)$, to the first-order model moves the Test~4 shock by up to $+1.2\%$, about a third of its residual with a Dirichlet drive.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/fig_front_lead.pdf}
+\caption{Lead of the simulated heat front ($T=0.3\,T_s$) over the patched solution against $\eps^2$. Test~4 follows $\approx0.6$--$0.8\,\eps^2$ with either drive; the other benchmarks have $\eps^2<0.03$.}
+\label{fig:front_lead}
+\end{figure}
+
+\subsection{When is the patched solution a reliable benchmark?}
+
+Equations~\eqref{eq:Pi} and~\eqref{eq:dms} give a practical criterion: the patched shock mass is accurate to $\delta$ when
+\begin{equation}
+\frac{1-\omega}{2-\omega}\,\frac{|a_{up}|\,\eps}{1+a_p}\lesssim\delta,\label{eq:criterion}
+\end{equation}
+up to the partly compensating change of the front pressure. At $2$\,ns the left side is $1.4\%$, $0.3\%$, $0.01\%$, $1.5\%$ and $2.9\%$ for Tests~1, 2, 3, 5 and~6, and $11.5\%$ for Test~4, against the measured errors of $1.9\%$, $0.3\%$, ${<}0.1\%$, $1.6\%$, $2.8\%$ and $12.6\%$. Since $\eps\propto t^{\gamma}$ with $\gamma<0$ for all six benchmarks, the criterion also gives the time after which each benchmark is reliable. In Test~4 the heat front overtakes the shock ($\eps>1$) before $0.094$\,ns, so the flow is not even subsonic at early times; there the first-order model, or a comparison at late times, should be used.
+
+%=====================================================================
+\section{Conclusions\label{sec:conclusion}}
+
+The patched self-similar solution of the subsonic Marshak wave is the leading term of an expansion in $\eps=m_f/m_s$. Because $\eps\propto t^{\gamma}$ with $\gamma=a_m-a_{ms}=a_{up}-a_u$, every term of the expansion is a self-similar profile times a power of time, computed from an ODE of the same type as the patched solution. We have shown that:
+\begin{enumerate}
+\item On a critical line $\omega^*(\tau)$, Eq.~\eqref{eq:omegastar}, $\eps$ is constant and the coupled problem---a moving heat front with Lagrangian jump conditions, a shocked slab driven at the front, and a body force on the ablated region---is exactly self-similar for any $\eps$. The solution of Garnier \emph{et al.} is the uniform-density end of this line. Rad-hydro simulations at five points of the gold line select the coupled solution to within $0.5\%$ in the shock mass.
+\item The error of the patched solution is set by the acceleration of the front times $\eps$, Eq.~\eqref{eq:Pi}, and its sign by the sign of $a_{up}$.
+\item Off the line, the first-order correction of the ablated region solves the linearized equations with time exponents shifted by $\gamma$ and a uniform body force as the source. Combined with a target driven at the moving front through the jump conditions, it removes most of the patch error of the benchmarks of Ref.~\cite{ramot2026generalized}: in gold with $\omega=-1/2$, from $13\%$ to $2.6\%$ at $2$\,ns and to $0.0\%$ at $10$\,ns.
+\item With a binary equation of state the theory is unchanged except for the shocked-side $\Gamma_2$. A stiffer target lowers $\eps$ but raises the swallowing jump, so the patched solution gets worse while the first-order model removes most of the error.
+\end{enumerate}
+Two points remain open, and both concern the second-order structure of the swallowing front: the $O(\eps^2)$ stretch of the heat front in Test~4, and the over-correction of the first-order model for weakly compressed shocked matter (copper, aluminum and stiff binary equations of state). The same expansion applies to radiative non-equilibrium, whose small parameter $t_{\rm eq}/t$ is also a power of time; this is the subject of a companion paper.
+
+\begin{acknowledgments}
+\note{To be completed by the authors.}
+\end{acknowledgments}
+
+\section*{Author declarations}
+\subsection*{Conflict of interest}
+The authors have no conflicts to disclose.
+\section*{Data availability}
+The data that support the findings of this study are available from the corresponding author upon reasonable request.
+
+%=====================================================================
+\appendix
+\section{The first-order system in first-order form\label{app:system}}
+
+For numerical integration we use the four similarity fields $(V,U,P,S)\equiv(\tilde v,\tilde u,\tilde p,\tilde s)$ and $c\equiv-a_m$. The zeroth-order system is
+\begin{align}
+V'&=\frac{\Phi+V(a_uU+ca_v\xi V-K)}{kP-c^2\xi^2V},\qquad \Phi=-SP^{1-n}V^{-q},\nonumber\\
+U'&=a_vV+c\xi V',\qquad P'=K-a_uU-c\xi U',\nonumber\\
+S'&=-\tfrac1r\left[(a_v+a_p)PV+c\xi(P'V+PV')\right]\nonumber\\
+&\quad-P(a_vV+c\xi V'),\label{eq:sys0}
+\end{align}
+where we used $a_v=1+a_u-a_m$ (mass conservation). $K$ is the constant of the momentum integral $P'+a_uU+c\xi U'=K$. The asymptotic front data of Ref.~\cite{ramot2026generalized} leave $K\approx10^{-3}$; we keep it so that $F_0$ reproduces the patched solution exactly. The first-order fields $(V_1,U_1,P_1,S_1)$ obey the linear system $\mathsf{A}\,(V_1',U_1',P_1',S_1')^T=\mathbf b$ with
+\begin{equation}
+\mathsf A=\begin{pmatrix}c\xi&-1&0&0\\0&c\xi&1&0\\kP_0&0&V_0&0\\c\xi P_0(1+\frac1r)&0&\frac{c\xi V_0}{r}&1\end{pmatrix},\label{eq:A}
+\end{equation}
+\begin{align}
+b_1&=-(a_v+\gamma)V_1,\qquad b_2=-1-(a_u+\gamma)U_1,\nonumber\\
+b_3&=\delta\Phi-V_1P_0'-kP_1V_0',\nonumber\\
+b_4&=-\tfrac1r\left[(a_v+a_p+\gamma)(PV)_1+c\xi(P_0'V_1+P_1V_0')\right]\nonumber\\
+&\quad-P_1(a_vV_0+c\xi V_0')-P_0(a_v+\gamma)V_1,\label{eq:b}
+\end{align}
+$\delta\Phi=\Phi_0\left[S_1/S_0+(1-n)P_1/P_0-qV_1/V_0\right]$ and $(PV)_1=P_0V_1+P_1V_0$. The source $-1$ in $b_2$ is the unit body force.
+
+\bibliography{../common/datab}
+\end{document}

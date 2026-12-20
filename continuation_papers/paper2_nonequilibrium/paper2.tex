@@ -1,0 +1,274 @@
+% Paper II of the continuation series (draft written 10-11 Dec 2026).
+% Build: pdflatex paper2; bibtex paper2; pdflatex paper2; pdflatex paper2
+% PoF single-column layout: [aip,pof,reprint,...]
+\documentclass[aip,reprint,english,superscriptaddress]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\note}[1]{\textcolor{magenta}{\textbf{[#1]}}}
+
+\begin{document}
+\title{Non-equilibrium subsonic Marshak waves: an exact two-temperature self-similar solution and a near-equilibrium theory}
+
+% Author list copied from the companion paper; to be decided by the authors.
+\author{Tal Ramot}
+\affiliation{Racah Institute of Physics, The Hebrew University, 9190401 Jerusalem, Israel}
+\author{Shay I. Heizler}
+\affiliation{Racah Institute of Physics, The Hebrew University, 9190401 Jerusalem, Israel}
+\author{Menahem Krief}
+\email{menahem.krief@mail.huji.ac.il}
+\affiliation{Racah Institute of Physics, The Hebrew University, 9190401 Jerusalem, Israel}
+
+\begin{abstract}
+Self-similar solutions of the subsonic Marshak wave assume that matter and radiation share one temperature, whereas the ablated plasma that drives the shock is, early on and near its surface, far from radiative equilibrium. We study the gray two-temperature problem with separate Planck and Rosseland opacities and quasi-static radiation. The ratio $\Lambda$ of the time to the matter-radiation relaxation time is a power of time, $\Lambda\propto t^{\gamma_L}$, and we show that the ablated region is exactly self-similar when $\gamma_L=0$, which fixes the density exponent of the Planck opacity, $\lambda_P=[1+\tau(4-\alpha_P-\beta)]/a_v-\mu$. For gold driven at a constant temperature this gives $\kappa_P\propto\rho^{89/50}$, and the solution is a one-parameter family in a coupling constant $L$. We construct it by shooting through an adiabatic sonic point from a radiative precursor at the heat front, whose structure is the steady phase plane of the non-equilibrium ablation model of Zhu \emph{et al.}~[Phys.~Rev.~Research \textbf{8}, 013017 (2026)]. As $L\to\infty$ the family tends to the one-temperature solution, with corrections $\propto L^{-0.6}$ set by a decoupled, cold corona whose mass fraction scales as $L^{-1/2}$; for $L=100$ the ablation pressure is $19\%$ lower and the matter temperature peaks at $0.72\,T_s$. Two-temperature radiation-hydrodynamics simulations with the same Planck law reproduce the profiles, and the heat front to within $0.3$--$0.8\%$. For a general material, where exact similarity is impossible, we develop the expansion in $1/\Lambda$: an interior temperature gap slaved to the one-temperature heating, the same inner precursor layer at the front, their composite, the collapse of all two-temperature effects on $\Lambda$, a criterion that decides whether the shock forgets early non-equilibrium locally ($\propto1/\Lambda$) or by memory ($\propto\Lambda^{-0.67}$ for gold), and a reduction by which non-equilibrium reaches the shock only through the history of the adiabatic boundary.
+\end{abstract}
+\maketitle
+
+%=====================================================================
+\section{Introduction\label{sec:intro}}
+
+In the subsonic Marshak wave a radiative heat wave ablates an opaque medium and the ablation pressure drives a shock into the cold material ahead~\cite{pakula1985self,hammer2003consistent,saillard2010principles}. Its self-similar solutions~\cite{shussman2015full,heizler2016self,ramot2026generalized} are built on local thermodynamic and radiative equilibrium: matter and radiation have one temperature and the radiation transports heat diffusively. Comparisons with two-temperature (2T) radiation-hydrodynamics simulations show that this is the dominant source of disagreement at early times, when the expanding plasma is thin and the matter lags the radiation~\cite{ramot2026generalized}. Because the shocked matter is adiabatic, an early error in the drive is not forgotten: it is written into the entropy of the shocked matter.
+
+Non-equilibrium Marshak waves have exact similarity solutions in the supersonic regime, where the medium is static. Krief and McClarren~\cite{krief2024self} constructed them for nonlinear opacities, and Derei \emph{et al.}~\cite{derei2024non} extended them to non-homogeneous media; in both, self-similarity requires a relation between the exponents of the material model. For the subsonic regime, Zhu \emph{et al.}~\cite{zhu2026subsonic} recently derived a non-LTE ablation model in which the absorption (Planck) opacity $\sigma_P$ and the transport (Rosseland) opacity $\sigma_R$ enter separately. They solve a steady ablation zone in the frame of the front, with an isothermal corona out to a Chapman--Jouguet point, and find that the ablation velocity, pressure and shock velocity depend on $\sigma_P/\sigma_R$; a time-dependent self-similar solution was found to require constraints on the exponents that typically fail~\cite{zhu2026subsonic}.
+
+This paper generalizes that model in two directions. First, we identify the condition under which the time-dependent 2T ablation wave is exactly self-similar---the ratio of the time to the relaxation time must be constant along the solution---and construct the resulting one-parameter family, with the radiative precursor of Zhu \emph{et al.} as its front structure and a decoupled, non-isothermal corona at its surface. Second, for materials that do not satisfy the condition, such as gold with equal Planck and Rosseland exponents, we develop the expansion in the inverse coupling $1/\Lambda$ about the one-temperature solution and test each of its parts against simulations. The companion paper~\cite{ramot2026beyond} treats the other small parameter of the problem, the ratio $\eps=m_f/m_s$ of the ablated to the shocked mass.
+
+Section~\ref{sec:model} defines the model. Section~\ref{sec:exact} derives the similarity condition and the exact solution, and Sec.~\ref{sec:exact_results} presents it and compares it with simulations. Section~\ref{sec:nearLTE} develops the near-equilibrium theory for general materials, Sec.~\ref{sec:zhu} relates the results to the model of Zhu \emph{et al.}, and Sec.~\ref{sec:conclusion} concludes.
+
+%=====================================================================
+\section{The gray two-temperature model\label{sec:model}}
+
+In the Lagrangian mass coordinate $m$, the ablated region obeys
+\begin{align}
+\partial_tv&=\partial_mu,\qquad \partial_tu=-\partial_mp,\label{eq:hydro}\\
+\partial_te+p\,\partial_tv&=c\kappa_P\left(E-aT_m^4\right),\label{eq:matter}\\
+\partial_ms&=-c\kappa_P\left(E-aT_m^4\right),\qquad s=-\frac{c}{3\kappa_R}\partial_mE.\label{eq:radiation}
+\end{align}
+Here $E$ is the radiation energy density, $T_m$ the matter temperature, and $\kappa_P$, $\kappa_R$ the Planck and Rosseland mass opacities. The radiation is quasi-static: its energy and pressure are neglected against those of the matter, as in the one-temperature (1T) solution~\cite{shussman2015full,ramot2026generalized}. Adding Eqs.~\eqref{eq:matter} and~\eqref{eq:radiation} gives the 1T energy equation $\partial_te+p\partial_tv=-\partial_ms$, and in equilibrium, $E=aT_m^4$, the 1T model is recovered. The material model is
+\begin{align}
+e&=fT_m^{\beta}v^{\mu},\qquad p=\frac{re}{v},\nonumber\\
+\frac{1}{\kappa_R}&=gT_m^{\alpha}v^{\lambda},\qquad \frac{1}{\kappa_P}=g_PT_m^{\alpha_P}v^{\lambda_P}.\label{eq:material}
+\end{align}
+The surface radiation temperature is prescribed, $E(0,t)=aT_s^4$ with $T_s=T_0t^{\tau}$, and the surface pressure vanishes.
+
+The local ratio of the time to the relaxation time of the matter to the radiation temperature,
+\begin{equation}
+\Lambda_{\rm loc}=\frac{t}{t_{\rm eq}}=\frac{4ac\kappa_PT_m^3\,t}{\partial e/\partial T_m}=\frac{4c\kappa_PaT_m^4\,t}{\beta e},\label{eq:Lambda}
+\end{equation}
+measures the departure from equilibrium. On the 1T solution every field is a power of time, $v\propto t^{a_v}$, $p\propto t^{a_p}$, $T_m\propto t^{\tau}$~\cite{ramot2026generalized,ramot2026beyond}, so that $\Lambda_{\rm loc}\propto t^{\gamma_L}$ with
+\begin{align}
+\gamma_L&=1+\tau\left(4-\alpha_P-\beta\right)-a_v\left(\lambda_P+\mu\right),\nonumber\\
+a_v&=\frac{1-\tau(4+\alpha-2\beta)}{2+\lambda-2\mu}.\label{eq:gammaL}
+\end{align}
+For gold~\cite{ramot2026generalized} ($\alpha=3/2$, $\beta=8/5$, $\lambda=1/5$, $\mu=7/50$) with equal Planck and Rosseland exponents and $\tau=0$, $\gamma_L=79/96$: equilibrium is reached as $\Lambda\propto t^{0.82}$, and the ablated region of the gold benchmarks has a median $t/t_{\rm eq}\approx15$, $100$ and $670$ at $0.1$, $1$ and $10$\,ns.
+
+%=====================================================================
+\section{The exact two-temperature similarity solution\label{sec:exact}}
+
+\subsection{Condition for self-similarity}
+
+We use the similarity variables of the 1T solution~\cite{ramot2026generalized}: $\xi\propto mt^{-a_m}$, and the profiles $\tilde v$, $\tilde u$, $\tilde p$, $\tilde s$ of the specific volume, velocity, pressure and flux, in which the matter temperature is $T_m=T_s\Theta$ with $\Theta=(\tilde p\tilde v^{k})^{1/\beta}$ and $k=1-\mu$. We add the radiation variable $W=E/(aT_s^4)$. In these variables the flux becomes
+\begin{equation}
+\tilde s=-\frac{\beta}{4}\,\tilde v^{\lambda}\Theta^{\alpha}\,W',\label{eq:flux}
+\end{equation}
+which reduces to the 1T flux of Ref.~\cite{ramot2026generalized} when $W=\Theta^4$, and the coupling term becomes
+\begin{equation}
+\tilde Q=L\,\Theta^{-\alpha_P}\tilde v^{-\lambda_P}\left(W-\Theta^4\right),\qquad L=\frac{c\,aT_s^4\,\kappa_P^*\,t}{p^*v^*},\label{eq:Q}
+\end{equation}
+where $p^*(t)$ and $v^*(t)$ are the similarity scales of the pressure and the specific volume and $\kappa_P^*=1/(g_PT_s^{\alpha_P}v^{*\lambda_P})$. The coupling constant $L$ varies as $t^{\gamma_L}$. The problem is therefore exactly self-similar if and only if $\gamma_L=0$, that is,
+\begin{equation}
+\lambda_P=\frac{1+\tau(4-\alpha_P-\beta)}{a_v}-\mu.\label{eq:lambdaP}
+\end{equation}
+In terms of $L$, the local coupling number~\eqref{eq:Lambda} is $\Lambda_{\rm loc}=(4r/\beta)L\,\Theta^{4-\alpha_P}\tilde v^{-\lambda_P}/(\tilde p\tilde v)$.
+
+For equal Planck and Rosseland exponents, Eq.~\eqref{eq:lambdaP} is a condition on the drive: for gold it requires $\tau^*=-158/251$, for which the ablated mass would decrease in time ($a_m<0$). Exact 2T similarity is therefore impossible for gold with $\kappa_P=\kappa_R$, in line with the conclusion of Zhu \emph{et al.}~\cite{zhu2026subsonic} that the self-similar constraints typically fail. If the Planck opacity is allowed its own density exponent, however, Eq.~\eqref{eq:lambdaP} can be satisfied at a physical drive. For the gold EOS and Rosseland opacity at $\tau=0$ ($a_v=25/48$) it gives $\lambda_P=89/50$ for any $\alpha_P$; we take $\alpha_P=\alpha=3/2$, i.e.\ $\kappa_P\propto\rho^{89/50}T^{-3/2}$. A Planck opacity that grows faster with density than the Rosseland one is not unphysical: absorption by free--free and bound--free processes scales as $\rho$ per unit mass at fixed ionization. The exponent $89/50$ is chosen to make the problem self-similar, and the solution is meant as a benchmark.
+
+\subsection{Similarity equations}
+
+With $D_af\equiv af-a_m\xi f'$ the equations become
+\begin{align}
+D_{a_v}\tilde v&=\tilde u',\qquad D_{a_u}\tilde u=-\tilde p',\nonumber\\
+\tfrac1rD_{a_v+a_p}(\tilde p\tilde v)+\tilde p\,D_{a_v}\tilde v&=\tilde Q,\qquad \tilde s'=-\tilde Q,\label{eq:ss}
+\end{align}
+with the flux~\eqref{eq:flux}. Unlike the 1T system, which is of second order in $\tilde v$, the 2T system is of first order in $(\tilde v,\tilde u,\tilde p,\tilde s,W)$. Eliminating $\tilde u'$ and $\tilde p'$,
+\begin{align}
+\tilde v'&=\frac{\tilde Q-a_v\tilde p\tilde v-\frac1r\left[(a_v+a_p)\tilde p\tilde v+a_m\xi\tilde v(a_u\tilde u-a_ma_v\xi\tilde v)\right]}{-\frac{a_m\xi}{r}\left(\Gamma\tilde p-a_m^2\xi^2\tilde v\right)},\nonumber\\
+\tilde u'&=a_v\tilde v-a_m\xi\tilde v',\qquad \tilde p'=-a_u\tilde u+a_m\xi\tilde u',\label{eq:ode}
+\end{align}
+with $\Gamma=1+r$. The singular point of the system is $\Gamma\tilde p=a_m^2\xi^2\tilde v$, where the flow through the Lagrangian coordinate is sonic with respect to the \emph{adiabatic} sound speed. In the 1T system it is the isothermal-like condition $k\tilde p=a_m^2\xi^2\tilde v$~\cite{ramot2026generalized}. The difference is physical: near the surface the density falls, the coupling~\eqref{eq:Q} vanishes, and the expanding plasma decouples from the radiation and expands adiabatically.
+
+\subsection{Boundary conditions and the precursor at the front}
+
+At the heat front $\xi_f$ the matter is cold and dense: $\tilde v=\tilde u=\tilde s=0$, $\tilde p=\tilde p_f$. Near the front the fields are steep, so $D_af\simeq-a_m\xi_ff'$, and Eqs.~\eqref{eq:ss} reduce to $\tilde u=-a_m\xi_f\tilde v$, $\tilde p=\tilde p_f-a_m^2\xi_f^2\tilde v$, and to an energy balance of the matter enthalpy $\tilde h=(1+1/r)\tilde p_f\tilde v$ that it carries into the front, $-a_m\xi_f\tilde h'=\tilde Q$, with $\tilde s=a_m\xi_f\tilde h$. Eliminating $\xi$ with the flux~\eqref{eq:flux} gives a single phase-plane equation,
+\begin{equation}
+\frac{\dd W}{\dd\tilde h}=\frac{4a_m^2\xi_f^2}{\beta L}\,\frac{\tilde h\,\tilde v^{\lambda_P-\lambda}\,\Theta^{\alpha_P-\alpha}}{W-\Theta^4},\qquad W(0)=0.\label{eq:precursor}
+\end{equation}
+This is the structure of a radiative precursor: radiation runs ahead of the matter into the front, $W\gg\Theta^4$, and heats the matter that enters it. In dimensional form, at mass flux $j$ through the front,
+\begin{equation}
+\frac{\dd E}{\dd h}=\frac{B\,h}{E-aT_m^4},\qquad B=\frac{3j^2}{c^2}\frac{\kappa_R}{\kappa_P},\label{eq:precursor_dim}
+\end{equation}
+which follows from $s=-jh$, $\dd E/\dd m=3\kappa_Rjh/c$ and $j\,\dd h/\dd m=c\kappa_P(E-aT_m^4)$. It is the steady ablation-zone phase plane of Zhu \emph{et al.}~\cite{zhu2026subsonic}, written for a general equation of state (Sec.~\ref{sec:zhu}). For $\alpha_P=\alpha$ and $W\gg\Theta^4$, Eq.~\eqref{eq:precursor} gives $W=w_0\tilde v^{s_W}$ with $s_W=(2-\lambda+\lambda_P)/2=1.79$ and a coefficient $w_0$ fixed by $L$ and the front data; since $\Theta^4\propto\tilde v^{4k/\beta}=\tilde v^{2.15}$, the precursor indeed dominates as $\tilde v\to0$. The front data are therefore $(\xi_f,\tilde p_f)$ only, as in the 1T problem.
+
+At the surface, the radiation temperature is prescribed, $W(0)=1$, and the solution must pass the sonic point regularly; beyond it the plasma expands into vacuum and $\tilde p\to0$. The two conditions fix $(\xi_f,\tilde p_f)$ for a given $L$.
+
+\subsection{Numerical method}
+
+We integrate Eq.~\eqref{eq:precursor} from $\tilde v=10^{-9}$ to $\tilde v_0=10^{-3}$, where the full system~\eqref{eq:ode} takes over, and integrate inward with an implicit Runge--Kutta (Radau) scheme at relative tolerance $10^{-9}$; near the front the gap $W-\Theta^4$ relaxes on a short scale and the system is stiff. For a given $\xi_f$ the trajectories have the same topology as in the 1T problem: for $\tilde p_f$ above a critical value they reach $\xi=0$ with $\tilde p>0$, below it they run into the sonic point. We bisect $\tilde p_f$ to $10^{-13}$ and evaluate $W$ at $\xi_{\min}=10^{-6}\xi_f$ on the last supercritical trajectory; a secant iteration on $\xi_f$ then imposes $W(\xi_{\min})=1$. Changing $\tilde v_0$ to $10^{-4}$ changes $\xi_f$ and $\tilde p_f$ by $4\times10^{-7}$, and $\xi_{\min}\to10^{-7}\xi_f$ changes them by $3\times10^{-5}$. One solution takes about a minute.
+
+%=====================================================================
+\section{Results of the exact solution\label{sec:exact_results}}
+
+\subsection{The family and its one-temperature limit}
+
+Table~\ref{tab:family} and Fig.~\ref{fig:family} show the family for the gold EOS and Rosseland opacity driven at $T_s=$\,const ($\tau=0$, the drive of Test~1 of Ref.~\cite{ramot2026generalized}). As $L$ grows the solution tends to the 1T solution, with $\xi_f$ and $\tilde p_f$ approaching their 1T values as $L^{-0.60}$ and $L^{-0.62}$ for $L\ge10^4$. The approach is slower than the $1/L$ that a regular expansion of the interior would give. The reason is visible in Fig.~\ref{fig:family}(b): near the surface the density, and with it the Planck opacity $\propto\rho^{89/50}$, falls so fast that the outer plasma decouples from the radiation however large $L$ is. Its matter temperature drops below the radiation temperature, which stays at $T_s$ because the corona is transparent. The boundary of this cold corona, where $\Lambda_{\rm loc}=1$, lies at $y=\xi/\xi_f\approx0.042$, $0.013$ and $0.0043$ for $L=10^4$, $10^5$ and $10^6$, i.e.\ $y_c\approx4.2L^{-1/2}$; the global correction is set by the mass fraction of this layer.
+
+For small $L$ the whole ablated region is out of equilibrium. At $L=100$ the median $t/t_{\rm eq}$ is $1.8$, the matter temperature peaks at $0.72\,T_s$, the ablation pressure is $19\%$ below its 1T value and the heat front $7.5\%$ behind. Since the shocked region is the piston problem driven by $p_f$~\cite{ramot2026generalized}, $m_s\propto p_f^{1/2}$ for a uniform target, and the shock is $10\%$ behind the 1T one.
+
+\begin{table}
+\caption{The exact 2T family (gold EOS and Rosseland opacity, $\kappa_P\propto\rho^{89/50}T^{-3/2}$, $\tau=0$). $\Lambda_{50}$ is the median of $\Lambda_{\rm loc}$ over the ablated mass, $y_c$ the mass fraction of the decoupled corona ($\Lambda_{\rm loc}<1$), $\Theta_{\max}$ the peak matter temperature, and $m_s/m_s^{\rm 1T}=(\tilde p_f/\tilde p_f^{\rm 1T})^{1/2}$.\label{tab:family}}
+\begin{ruledtabular}
+\begin{tabular}{rcccccc}
+$L$ & $\Lambda_{50}$ & $y_c$ & $\dfrac{\xi_f}{\xi_f^{\rm 1T}}$ & $\dfrac{\tilde p_f}{\tilde p_f^{\rm 1T}}$ & $\Theta_{\max}$ & $\dfrac{m_s}{m_s^{\rm 1T}}$\\
+\hline
+10 & 0.21 & 0.80 & 0.9089 & 0.5953 & 0.504 & 0.772\\
+100 & 1.8 & 0.39 & 0.9248 & 0.8054 & 0.720 & 0.897\\
+$10^3$ & 20 & 0.13 & 0.9633 & 0.9350 & 0.873 & 0.967\\
+$10^4$ & 224 & 0.042 & 0.9879 & 0.9818 & 0.947 & 0.991\\
+$10^5$ & $2.3\times10^3$ & 0.013 & 0.9967 & 0.9954 & 0.979 & 0.998\\
+$10^6$ & $2.3\times10^4$ & 0.0043 & 0.9992 & 0.9990 & 0.991 & 0.9995\\
+$\infty$ (1T) & --- & --- & 1 & 1 & 1 & 1\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_family.pdf}
+\caption{The exact 2T family. (a) Departure of the front coordinate and the front pressure from the 1T solution against the coupling constant $L$, with power-law fits for $L\ge10^4$. (b) Matter (solid) and radiation (dashed) temperature profiles: the radiation temperature stays close to $T_s$, while the matter in the outer, low-density layer decouples and cools as it expands.}
+\label{fig:family}
+\end{figure*}
+
+\subsection{Comparison with radiation hydrodynamics}
+
+The 2T gray diffusion code of Ref.~\cite{ramot2026generalized} uses the Rosseland opacity for both diffusion and coupling. We added an optional Planck law, $\sigma_P=\rho^{1+\lambda_P}/(g_PT^{\alpha_P})$, used only in the matter--radiation exchange; the Rosseland law still sets the diffusion coefficient. The Planck coefficient follows from $L$ through Eq.~\eqref{eq:Q}, $g_P=caT_s^{4-\alpha_P}t/(Lv^{*1+\lambda_P}p^*)$, which is independent of time when Eq.~\eqref{eq:lambdaP} holds: $g_P=2.55\times10^{-13}$, $2.55\times10^{-14}$ and $2.55\times10^{-15}$ (CGS, temperature in kelvin) for $L=10^2$, $10^3$ and $10^4$, against the Rosseland $g=1.11\times10^{-13}$. The runs are those of Test~1 of Ref.~\cite{ramot2026generalized}---gold, $\rho_0=19.32$\,g/cm$^3$, $T_s=1$\,HeV, a $30$\,K start and a mesh graded in mass---with a Dirichlet radiation temperature at the surface and no coupling multiplier ($\chi=1$). Unlike the model, the code keeps the radiation energy and its time derivative.
+
+Figure~\ref{fig:exact_profiles} compares the profiles at $2$\,ns. The agreement is close for all three couplings, including the decoupled corona, where the simulated matter temperature falls to $0.1$--$0.2\,T_s$ at $m/m_f=10^{-4}$ as the model predicts, and the density, which the 1T solution cannot follow there. Table~\ref{tab:sim2T} lists the fronts. The heat front ($T_m=0.3T_s$) agrees to within $0.3$--$0.8\%$ at $2$\,ns, and halving the cell masses changes it by $0.1\%$. The shock mass is $0.8$--$1.5\%$ below the model, which is the patching error of the shocked region, of the same size as for the 1T Test~1 ($1.9\%$ at $2$\,ns~\cite{ramot2026beyond}); it is not a 2T effect.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_exact2T_profiles.pdf}
+\caption{Exact 2T solution (blue: matter; red dashed: radiation) against 2T rad-hydro simulations (gray) with the same Planck law, at $2$\,ns, for $L=10^2$, $10^3$ and $10^4$. Dotted: the 1T solution, whose density near the surface is limited by double-precision shooting~\cite{ramot2026generalized}.}
+\label{fig:exact_profiles}
+\end{figure*}
+
+\begin{table}
+\caption{Heat front ($T_m=0.3\,T_s$) and shock mass, simulation over the exact 2T model.\label{tab:sim2T}}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+ & \multicolumn{2}{c}{$m_{\rm heat}^{\rm sim}/m_{\rm heat}$} & \multicolumn{2}{c}{$m_s^{\rm sim}/m_s$}\\
+$L$ & 0.5 ns & 2 ns & 0.5 ns & 2 ns\\
+\hline
+$10^2$ & 1.012 & 1.008 & 0.986 & 0.992\\
+$10^3$ & 1.011 & 1.006 & 0.981 & 0.987\\
+$10^3$, cells halved & 1.009 & 1.006 & 0.981 & 0.987\\
+$10^4$ & 1.007 & 1.003 & 0.980 & 0.986\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+%=====================================================================
+\section{Near equilibrium: general materials\label{sec:nearLTE}}
+
+For a material with $\gamma_L\neq0$, such as gold with $\kappa_P=\kappa_R$, the 2T problem is not self-similar, but $1/\Lambda\propto t^{-\gamma_L}$ is a power of time, and the 2T corrections to the 1T solution can be organized in powers of $1/\Lambda$. We test the expansion on the gold critical line of Ref.~\cite{ramot2026beyond}, where the hydrodynamics is exactly self-similar: at the Garnier point ($\tau=10/23$, $\omega=0$, $\rho_0=2$\,g/cm$^3$), $\Lambda=\chi\cdot112\,(t/{\rm ns})^{32/23}$, so a sweep of the coupling multiplier $\chi$ at a fixed time is a sweep in $\Lambda$. The simulations use a Dirichlet radiation temperature.
+
+\subsection{Interior: the slaved gap}
+
+Where $\Lambda_{\rm loc}\gg1$, the matter is heated at the rate that the 1T solution prescribes, $H=-\partial_ms=\partial_te+p\partial_tv$. The coupling term must supply it, $c\kappa_P(E-aT_m^4)=H$, so that to first order the gap is slaved:
+\begin{equation}
+\theta\equiv\frac{T_r-T_m}{T}\simeq\frac{H}{4\chi ca\kappa_PT^4}\propto\frac{1}{\Lambda}.\label{eq:gap}
+\end{equation}
+Figure~\ref{fig:gap} shows that Eq.~\eqref{eq:gap}, evaluated on the 1T profile, gives the simulated gap to within $1$--$6\%$ for $\chi\ge3$ and $11\%$ at $\chi=1$. It fails only in the front layer: $\theta\propto(1-y)^{-1.07}$ diverges at the front, because the heating stays finite there while $\kappa_PT^4\propto T^{4-\alpha}\to0$.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/fig_gap.pdf}
+\caption{Interior temperature gap at the Garnier point, $0.25$\,ns, for four values of the coupling multiplier, against the slaved gap~\eqref{eq:gap}.}
+\label{fig:gap}
+\end{figure}
+
+\subsection{Front: the inner precursor and the composite}
+
+At the front the gap is an inner layer. With $\kappa_P=\kappa_R$ the opacity cancels from Eq.~\eqref{eq:precursor_dim}, and the layer is one curve $E(T_m)$ per value of $B=3j^2/(\chi c^2)$, with $j$ and $p_f$ taken from the 1T solution. Figure~\ref{fig:precursor} compares it with the simulations: with no fitted parameter it gives $T_r/T_m$ across the front to within $1$--$3\%$ for $T_m\ge0.3T_s$, and to $7$--$14\%$ deepest in the precursor, where the steady, constant-pressure approximation is weakest.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/fig_precursor.pdf}
+\caption{Radiation-to-matter temperature ratio behind the heat front (Garnier point, $0.25$\,ns), against the inner precursor layer~\eqref{eq:precursor_dim}.}
+\label{fig:precursor}
+\end{figure}
+
+The two pieces are joined into a composite gap---the inner curve near the front and the slaved gap~\eqref{eq:gap} inside, switched where they agree ($y_m=0.97$ for $\chi=10$, $0.93$ for $\chi=3$)---which enters the flux as $\delta s=-(c/3\kappa_R)\partial_m(E-aT_m^4)$. The resulting pressure correction is computed by the same linear machinery as the first-order patch correction of Ref.~\cite{ramot2026beyond}, with the time exponents shifted by $-\gamma_L$ and a Dirichlet radiation temperature at the surface. It gives the 2T change of the ablation pressure to within $0.2$--$0.6$ percentage points (Fig.~\ref{fig:composite}). Without the inner layer the correction had the wrong sign near the front.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/fig_composite.pdf}
+\caption{2T change of the pressure of the ablated region at the Garnier point, $0.25$\,ns: simulations against the composite (inner + outer) theory and the outer-only theory.}
+\label{fig:composite}
+\end{figure}
+
+\subsection{Collapse on $\Lambda$, and local versus memory decay}
+
+The 2T changes of the drive pressure, the heat front and the shock collapse on one curve of $\Lambda$ for a given drive: at the Garnier point to within $2\%$ for $\chi=0.3$--$100$, and for $\tau=0$ (Tests~1 and~4) to within about $10\%$ (Fig.~\ref{fig:collapse}). The shock deficit, however, does not decay as $1/\Lambda$ at $\tau=0$. A drive perturbation $\delta p/p\sim1/\Lambda\propto t^{-\gamma_L}$ changes the impulse of the shocked slab by $\int t^{a_p-\gamma_L}\dd t$. If $a_p-\gamma_L>-1$ the integral is dominated by the present, and the deficit is local, $\propto1/\Lambda$. If $a_p-\gamma_L<-1$ it is dominated by the time $t_{\rm LTE}$ at which $\Lambda\sim1$, and the deficit decays as a memory,
+\begin{equation}
+\frac{\delta m_s}{m_s}\propto\left(\frac{t_{\rm LTE}}{t}\right)^{1+a_p}\propto\Lambda^{-(1+a_p)/\gamma_L}.\label{eq:memory}
+\end{equation}
+At the Garnier point $a_p-\gamma_L=16/23-32/23=-0.70$: local, and the measured slope is $-0.82$ to $-0.97$. For gold at $\tau=0$, $a_p-\gamma_L=-43/96-79/96=-1.27$: memory, with exponent $-53/79=-0.67$; the measured slopes along each run are $-0.60$ to $-0.78$, and $0.55/\Lambda+0.46\Lambda^{-0.67}$ fits Test~1 to $9\%$ rms over $\Lambda=10$--$1800$. This is the quantitative form of the ``frozen'' early-time entropy error of the shocked region found in Ref.~\cite{ramot2026generalized}.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/fig_collapse.pdf}
+\caption{(a) Shock mass of 2T runs relative to the 1T ($\chi=1000$) run at the Garnier point, against $\Lambda$, for five couplings: the curves collapse. (b) The 2T shock deficit of Test~1 ($\tau=0$) against $\Lambda$, with the local-plus-memory fit.}
+\label{fig:collapse}
+\end{figure*}
+
+\subsection{The adiabatic boundary}
+
+Early on, radiation keeps heating a layer behind the matter-temperature front, so the shocked target does not start at the heat front. If instead the adiabatic target is started where radiative heating has really ended---at the density peak, or more generally where the radiative flux has fallen below $10^{-3}$ of the surface flux---the 2T problem reaches the shock only through two histories, the mass $m_b(t)$ and the pressure $p_b(t)$ of that boundary. Driving an exact Lagrangian target with the histories measured in each run reproduces the 2T shock to $0.03$--$1\%$ (Garnier point; Tests~1 and~4 for $\chi\ge1$; Test~3). Writing $m_b=m_f^{\rm 1T}\Psi(\Lambda)$ and $p_b=p_+^{\rm 1T}\Phi(\Lambda)$ with universal tables measured in one $\chi$ sweep makes the model predictive: at the Garnier point the 1T errors of $5$--$21\%$ become $1$--$2.5\%$ for couplings outside the training set (Fig.~\ref{fig:universal}). The tables depend weakly on the drive exponent, so that a table trained at $\tau=10/23$ over-predicts the shock mass by $2.6$--$5\%$ at $\tau\le0.19$ along the gold critical line; $\Phi=\Phi(\Lambda;\tau)$. The reduction fails when the 2T heat front reaches the shock, as in Test~4 with $\chi=0.3$ before $0.3$\,ns, where no adiabatic slab exists.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/fig_universal.pdf}
+\caption{Shock mass of 2T runs relative to 1T at the Garnier point (symbols) against the model driven by the universal boundary tables $\Psi(\Lambda)$, $\Phi(\Lambda)$ trained on $\chi=1$ and $10$ (lines).}
+\label{fig:universal}
+\end{figure}
+
+The analytic form of $\Phi$ is the last open element. Across the thin, steady precursor $p+j^2v$ is conserved, so to this order the shift of the front pressure carries unchanged to the density peak, $1-\Phi\simeq-\delta p_f/p_f$. The matched theory gives $1-\Phi=0.45/\Lambda$, exactly proportional to $1/\Lambda$, with a slowly converging front start (extrapolated $\approx0.5/\Lambda$); the tables give $\approx0.9/\Lambda$. The exact solution of Sec.~\ref{sec:exact_results} suggests where the factor of about two may come from: there, the global correction approaches equilibrium more slowly than $1/L$, through layers whose width scales as $L^{-1/2}$. A time-dependent treatment of the inner layer, whose $j$ and $p_f$ vary in time, is needed.
+
+%=====================================================================
+\section{Relation to the steady non-LTE model\label{sec:zhu}}
+
+Zhu \emph{et al.}~\cite{zhu2026subsonic} describe the non-LTE ablation of CH by a steady ablation zone in the frame of the front, between an isothermal corona and the shocked shelf, with power-law Planck and Rosseland opacities. Their reduced equations are two first-order ODEs in the Lagrangian coordinate for the electron and radiation temperatures, which they combine into a single phase-plane equation with the boundary conditions $T_r=T_e=0$ at the front. Equations~\eqref{eq:precursor} and~\eqref{eq:precursor_dim} are the same structure, written for a general equation of state ($e\propto T^{\beta}v^{\mu}$ rather than an ideal gas) and arbitrary density exponents of the two opacities. Three results connect the two descriptions.
+\begin{enumerate}
+\item \emph{The $\sigma_P/\sigma_R$ scaling.} Equation~\eqref{eq:precursor_dim} depends on the mass flux only through $B=3j^2\kappa_R/(c^2\kappa_P)$. A front structure of fixed shape therefore requires $j\propto(\kappa_P/\kappa_R)^{1/2}$, which is the dependence of the ablation velocity and mass ablation rate on $\sigma_P/\sigma_R$ found by Zhu \emph{et al.}
+\item \emph{Time dependence.} The steady zone is the inner layer of the present theory. Embedded in the time-dependent solution, it is the precursor at the front of the exact family (Sec.~\ref{sec:exact}), and for general materials it is the inner part of the composite expansion (Sec.~\ref{sec:nearLTE}); its boundary values, $j$ and $p_f$, are set by the outer solution, and its back-reaction on them is of order $\Lambda^{-1}$ or $L^{-0.6}$ rather than $O(1)$.
+\item \emph{The corona.} Zhu \emph{et al.} assume an isothermal corona. The exact solution shows that when the Planck opacity decreases with density, the corona decouples from the radiation and its matter temperature falls far below $T_s$ (Fig.~\ref{fig:family}b), and the sonic point is adiabatic rather than isothermal. Whether the corona is isothermal therefore depends on $\lambda_P$ and on the coupling, not only on the drive.
+\end{enumerate}
+Like the earlier analysis~\cite{zhu2026subsonic}, we find that exact self-similarity requires a relation between the exponents; Eq.~\eqref{eq:lambdaP} makes it explicit for a general power-law material, a general drive and a general density profile (the ablated region does not depend on $\omega$).
+
+%=====================================================================
+\section{Conclusions\label{sec:conclusion}}
+
+The gray two-temperature subsonic Marshak wave with quasi-static radiation has exactly self-similar solutions when the ratio of the time to the matter--radiation relaxation time is constant, Eq.~\eqref{eq:lambdaP}. For gold at a constant drive this requires a Planck opacity $\propto\rho^{89/50}T^{-3/2}$, and the solutions form a one-parameter family in the coupling constant $L$. Each member has a radiative precursor at the heat front---the steady structure of Zhu \emph{et al.}, here embedded in a time-dependent solution---and a decoupled, cold corona near the surface. The family tends to the one-temperature solution as $L^{-0.6}$, and 2T simulations with the same Planck law reproduce it, including the corona, to within $0.3$--$0.8\%$ in the heat front. It is offered as a benchmark of 2T radiation hydrodynamics in the subsonic regime, complementing the supersonic non-equilibrium benchmarks of Refs.~\cite{krief2024self,derei2024non}.
+
+For general materials, the expansion in $1/\Lambda$ about the 1T solution consists of a slaved interior gap, the same precursor as an inner layer, and their composite; the 2T effects collapse on $\Lambda$; a criterion on $a_p-\gamma_L$ decides whether the shock forgets early non-equilibrium locally or by memory; and non-equilibrium reaches the shock only through the history of the adiabatic boundary. Open are an analytic form of the boundary pressure $\Phi(\Lambda)$, for which the matched theory gives half of the measured coefficient, and the early phase $\Lambda\lesssim3$, where the heat front is a precursor rather than a piston.
+
+\begin{acknowledgments}
+\note{To be completed by the authors.}
+\end{acknowledgments}
+
+\section*{Author declarations}
+\subsection*{Conflict of interest}
+The authors have no conflicts to disclose.
+\section*{Data availability}
+The data that support the findings of this study are available from the corresponding author upon reasonable request.
+
+\bibliography{../common/datab}
+\end{document}

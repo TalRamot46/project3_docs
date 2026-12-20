@@ -1,0 +1,289 @@
+\documentclass[aip,pof,reprint,amsmath,amssymb]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SM}{S\text{--}M}
+
+\begin{document}
+
+\title{Verification of non-equilibrium radiative heat waves and of extended ablation models
+along the self-similar critical line}
+
+\author{Tal Ramot}
+\affiliation{The Hebrew University of Jerusalem, Jerusalem, Israel}
+
+\date{\today}
+
+\begin{abstract}
+We present a two-part verification suite for the radiation-hydrodynamic models developed in this
+thesis. Part A tests a two-temperature gray diffusion solver against the exact non-equilibrium
+Marshak-wave similarity solutions of Derei, Krief and McClarren (2024) for six benchmarks with
+separate total and absorption opacities, $\beta\neq4$, and a power-law density $\rho\propto x^{-\omega}$.
+A shooting solver with newly derived front asymptotics reproduces the published front coordinates
+to $\lesssim10^{-5}$ (one case to $2.4\times10^{-4}$, explained by a finite inner cutoff in the
+reference integration), and the diffusion solver converges to the exact profiles with $L_1$ errors of
+$10^{-4}$--$3\times10^{-3}$ at $N=1000$. Part B follows the gold critical line $\gamma=0$, on which the
+coupled ablation--shock problem is exactly self-similar, from the Garnier point
+($\omega=0,\ \tau=10/23$) to $\tau=0$ ($\omega=100/199$). Against rad-hydro simulations at three
+ablated-to-shocked mass ratios $\eps\in\{0.1,0.25,0.35\}$, the Shussman--Menahem patched solution
+shows the predicted error linear in $\eps$ (up to $2.3\%$ in shock mass, $5.4\%$ in pressure), while the
+coupled solution (POC-1) agrees to $\le0.5\%$ everywhere, at mesh-converged accuracy. In the
+two-temperature regime, universal boundary tables trained at a single point reduce the shock-mass
+error by $3$--$15\times$ for $\tau\ge0.19$, and their residual drift toward $\tau=0$ is traced to a weak
+$\tau$-dependence of the pressure-loss function $\Phi(\Lambda)$.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Semi-analytic models of radiation-driven ablation are routinely judged against a handful of
+simulations. For the extensions developed in this work---a coupled heat--shock self-similar solution
+(POC-1), a first-order correction off the critical line (POC-2) and a two-temperature (2T) closure
+through universal boundary tables (POC-3)---we want two stronger statements:
+(i) the 2T radiation solver that produces the reference data is itself verified against exact
+non-equilibrium solutions that exercise every ingredient we rely on; and
+(ii) the improvement of the extended models over the Shussman--Menahem (S--M) patch (a heat wave matched to a piston-driven shock in a power-law medium~\cite{Krief2023}) is not a
+property of a single tuned point but holds along the entire one-parameter family on which the
+problem is exactly self-similar.
+Section~\ref{sec:A} addresses (i) with the benchmarks of Derei \emph{et al.}~\cite{Derei2024};
+Section~\ref{sec:B} addresses (ii) on the critical line of gold; Section~\ref{sec:disc}
+lists what remains open, and Section~\ref{sec:concl} concludes.
+
+%=====================================================================
+\section{Suite A: non-equilibrium Marshak waves in power-law media}\label{sec:A}
+%=====================================================================
+\subsection{Model and similarity solution}
+The gray two-temperature diffusion system with frozen hydrodynamics reads
+\begin{align}
+\partial_t E &= \partial_x\!\left(\frac{c}{3k_t}\partial_x E\right) + c\,k_a\,(U-E),\\
+\partial_t u &= c\,k_a\,(E-U),
+\end{align}
+with $U=aT^4$, $k_t=T^{-\alpha}\rho^{1+\lambda}/G$, $k_a=T^{-\alpha'}\rho^{1+\lambda'}/G'$,
+$u=F\,T^{\beta}\rho^{1-\mu}$ and $\rho=\rho_0x^{-\omega}$, driven by $T(0,t)=T_0t^\tau$.
+Self-similarity requires the three exponent conditions
+$\tau\alpha+\delta(\omega(1+\lambda)-2)=-1$, $\alpha'\tau+\delta\omega(1+\lambda')=1$ and
+$\tau(\beta-4+\alpha')+\delta\omega(\lambda'+\mu)=1$, which we verified in exact rational
+arithmetic for Tests 1--6. With $E=E_0t^{4\tau}f(\xi)$, $U=E_0t^{4\tau}g(\xi)$ the problem reduces to
+\begin{align}
+4\tau f-\delta\xi f' &= \left(\xi^{\omega(1+\lambda)}g^{\alpha/4}f'\right)'-A\,\xi^{-\omega(1+\lambda')}g^{-\alpha'/4}(f-g),\label{eq:f}\\
+4\tau g-\delta\xi g' &= B\,\xi^{-\omega(\lambda'+\mu)}g^{1-(\alpha'+\beta)/4}(f-g),\label{eq:g}
+\end{align}
+with $f(0)=1$ and $f=g=0$ at the front $\xi_0$.
+
+\subsection{Front asymptotics and shooting}
+Shooting from $\xi_0$ requires the local behaviour at the front, which we derive in
+Appendix~\ref{app:front}: with $s=\xi_0-\xi$, $g\propto s^{4/\alpha}$, and $f\propto s^{p}$ with
+$p=(\alpha'+\beta)/\alpha-1$ if $p<4/\alpha$ (non-equilibrium front, $g\ll f$; Tests 1, 2, 6), or
+$f\simeq g\propto s^{4/\alpha}$ otherwise (equilibrium front; Tests 3--5). Table~\ref{tab:ode}
+compares the result with the published values.
+
+\begin{table*}
+\caption{Suite A, similarity solutions: dimensionless constants, front coordinate (ours vs.\
+Ref.~\onlinecite{Derei2024}), heat front at $1$\,ns and maximal deviation from Table~II of
+Ref.~\onlinecite{Derei2024} ($f^{1/4},g^{1/4}$ at $\xi/\xi_0=0.1,\dots,0.99$).}\label{tab:ode}
+\begin{ruledtabular}
+\begin{tabular}{cccccccc}
+Test & $A$ & $B$ & $\xi_0$ (ours) & $\xi_0$ (Ref.) & rel.\ diff. & $x_F(1\,\mathrm{ns})$ [cm] & max.\ dev.\\ \hline
+\input{tables/A_ode.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Five tests agree to $\lesssim3\times10^{-5}$. For Test~4 the difference ($2.4\times10^{-4}$) is converged
+on our side: it is insensitive to the starting distance from the front, the tolerance, and the inner cutoff
+down to $10^{-15}\xi_0$. For $\omega>0$ the approach to the wall is singular, $f-f(0)\propto
+\xi^{1-\omega(1+\lambda)}$ ($\xi^{0.31}$ for Test~4); imposing $f=1$ at $\xi\approx2\times10^{-10}\xi_0$
+instead of at $\xi\to0$ reproduces the published $\xi_0$ exactly (and Test~3's at $4\times10^{-10}\xi_0$).
+
+\subsection{Diffusion solver}
+The frozen-medium solver uses backward Euler with a Fleck-type elimination of the material equation
+($U=U_k+\eta(u-u_k)$, $\eta=dU/du$), two Picard updates of the opacities per step, exact integrals of
+the power-law density in cell averages and face resistances, Dirichlet ($E=aT_s^4$) or Marshak
+[$F=(aT_{\rm bath}^4-E_0)/(2/c+R_0/D_T)$ with $T_{\rm bath}$ from Eq.~(48) of
+Ref.~\onlinecite{Derei2024}] boundaries, and a conservative monotone limiter that prevents the
+material temperature from crossing the radiation temperature within a step. The simulations start
+cold and run to $1$\,ns; errors are evaluated when $x_F(t)$ is $20,60,100\%$ of $x_F(1\,\mathrm{ns})$.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/km_profiles.pdf}
+\caption{Suite A: radiation (pink) and material (purple) temperatures from the diffusion solver
+(symbols, $N=1000$, Dirichlet) and the exact solutions (lines) at the three comparison times.}
+\label{fig:kmprof}
+\end{figure*}
+
+\begin{figure*}
+\includegraphics[width=0.85\textwidth]{figures/km_convergence.pdf}
+\caption{Suite A: $L_1$ error of $T_r$ and $T$ (normalised by $T_s$) at $1$\,ns vs.\ the number of cells,
+for Dirichlet (solid) and Marshak (dashed) boundaries.}\label{fig:kmconv}
+\end{figure*}
+
+\begin{table}
+\caption{Suite A, diffusion vs.\ exact at $N=1000$ (errors normalised by $T_s$): $L_1(T_r)$ at the
+three times, $L_1(T)$ at $1$\,ns, interior $L_\infty$ ($x<0.9x_F$) and the observed $L_1$ order over
+$N=200$--$2000$.}\label{tab:diff}
+\begin{ruledtabular}
+\begin{tabular}{cccccccc}
+Test & BC & 20\% & 60\% & 100\% & $L_1(T)$ & $L_\infty^{\rm in}$ & order\\ \hline
+\input{tables/A_diff.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The solver converges to all six solutions with the Dirichlet drive and to five with the Marshak drive
+(Fig.~\ref{fig:kmprof}, \ref{fig:kmconv}, Table~\ref{tab:diff}). The order is close to one where the
+exact profiles are smooth (Tests 1, 5, 6) and $0.55$--$0.75$ where they carry a singular wall layer
+(Tests 2--4). The pointwise error at the front itself is $O(1)$ because the exact front has infinite
+slope; the front position (level $T_r=0.1T_s$) agrees to $0.1$--$0.3\%$.
+
+%=====================================================================
+\section{Suite B: the gold critical line}\label{sec:B}
+%=====================================================================
+\subsection{The line and the models}
+For the subsonic ablation of gold (opacity and EOS of the thesis, $\gamma_{\rm ad}=1.25$) the heat
+region scales as $m_f\propto t^{a_m}$ and the piston-driven shock as $m_s\propto t^{a_{ms}(\omega)}$; on
+the line $\gamma\equiv a_m-a_{ms}=0$, i.e.\ $\omega^*(\tau)=(2a_m-P)/(a_m-P)$ with $P=a_p+2$, the ratio
+$\eps=m_f/m_s$ is constant in time and the \emph{coupled} problem is globally self-similar. We take
+five points: G1 (Garnier~\cite{Garnier2006}; $\omega=0$, $\tau=10/23$), G2--G4 ($\omega=0.15,0.25,0.375$
+with $\tau=\tau_{\rm crit}(\omega)=0.280,0.190,0.090$) and G5 ($\tau=0$, $\omega=100/199$), and for each the
+density $\rho_0$ at which the S--M solution has $\eps\in\{0.10,0.25,0.35\}$. We compare:
+S--M (heat wave patched to a piston shock at $m_f$); POC-1 (the coupled fixed point in which the heat
+front moves with the shocked material); and, for $\chi<\infty$, POC-3 (target hydrodynamics driven
+by the POC-1 front times universal 2T tables $\Psi(\Lambda)$, $\Phi(\Lambda)$ trained at G1 with
+$\rho_0=2$, $\chi=1,10$; $\Lambda=\chi L_1(\tau)\,t^{E(\tau)}$ from each point's own 1T heat profile).
+The reference is the Lagrangian rad-hydro code with a Dirichlet drive, no radiation pressure, and a
+cold start, to $0.25$\,ns.
+
+\subsection{One temperature}
+\begin{figure*}
+\includegraphics[width=0.75\textwidth]{figures/line_1T_errors.pdf}
+\caption{Suite B, 1T: error of the shock mass (left) and RMS pressure error in the shocked layer
+(right) vs.\ $\eps$ for S--M (open, dashed) and POC-1 (filled), at $t=0.25$\,ns.}\label{fig:1T}
+\end{figure*}
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/line_pressure_profiles.pdf}
+\caption{Suite B, 1T: pressure profiles at $\eps=0.25$, $t=0.25$\,ns.}\label{fig:prof}
+\end{figure*}
+
+\begin{table*}
+\caption{Suite B, 1T ($\chi=1000$, $N=1000$, $t=0.25$\,ns): shock-mass ratios and RMS pressure
+errors [\%] in the shocked layer.}\label{tab:1T}
+\begin{ruledtabular}
+\begin{tabular}{ccccccccc}
+point & $\omega$ & $\tau$ & $\eps$ (sim) & $\rho_0$ [g/cc] & $m_s$ sim/S--M & $m_s$ sim/POC-1 & $p$ RMS S--M & $p$ RMS POC-1\\ \hline
+\input{tables/B_1T.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The S--M error grows linearly with $\eps$ with a slope decreasing monotonically from G1 to G5
+(Fig.~\ref{fig:1T}, Table~\ref{tab:1T}): $7.1\%$ to $1.5\%$ per unit $\eps$ in $m_s$, $16\%$ to $3.5\%$ in
+pressure. This is the form predicted for the patch error, $\Pi-1\simeq-c_u\eps/(1+c_p)$ with $c_u=a_u$
+(from $8/23$ at G1 to $7/192$ at G5). POC-1 removes it: $|m_s|$ errors $\le0.5\%$ and pressure errors
+$\le1.6\%$ at all fifteen cases, and its $t^{a_m}$ laws track the simulated fronts from $0.05$ to
+$0.25$\,ns (Fig.~\ref{fig:mt}).
+
+\begin{figure}
+\includegraphics[width=0.55\columnwidth]{figures/line_mt_diagram.pdf}
+\caption{Suite B: shock (circles) and heat (squares) fronts from rad-hydro at $\eps=0.25$ with the
+POC-1 laws (lines) and S--M (dashed).}\label{fig:mt}
+\end{figure}
+
+\subsection{Mesh convergence}
+\begin{table}
+\caption{Suite B, mesh convergence (1T, $t=0.25$\,ns).}\label{tab:mesh}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+point & $\eps$ & $N$ & cells & sim/S--M & sim/POC-1 & $p$ RMS [\%]\\ \hline
+\input{tables/B_mesh.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+The shock mass is converged to $<0.04\%$ (Table~\ref{tab:mesh}); the remaining POC-1 pressure
+residual decreases with resolution and is attributable to post-shock oscillations of the
+artificial-viscosity shock.
+
+\subsection{Two temperatures}
+\begin{figure*}
+\includegraphics[width=0.85\textwidth]{figures/line_2T_chi_sweep.pdf}
+\caption{Suite B, 2T: shock-mass error vs.\ the coupling factor $\chi$ at G1, G3 and G5 ($\eps=0.25$).
+The POC-3 tables are trained at G1 only.}\label{fig:2T}
+\end{figure*}
+\begin{figure*}
+\includegraphics[width=0.75\textwidth]{figures/line_lambda_collapse.pdf}
+\caption{Suite B: collapse of the 2T boundary data, position $\Psi$ (left) and pressure $\Phi$ (right)
+of the density peak relative to the 1T coupled front, vs.\ $\Lambda$, for all $\chi$ at G1, G3, G5.}
+\label{fig:collapse}
+\end{figure*}
+\begin{table}
+\caption{Suite B, 2T ($\eps=0.25$, $t=0.25$\,ns): shock-mass ratios and error reduction
+$|{\rm S\!-\!M}-1|/|{\rm POC\!-\!3}-1|$.}\label{tab:2T}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+point & $\chi$ & $\Lambda$ & S--M & POC-1 & POC-3 & red.\\ \hline
+\input{tables/B_2T.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Finite coupling reduces the shock mass by up to $20\%$, which neither 1T model can capture
+(Fig.~\ref{fig:2T}, Table~\ref{tab:2T}). POC-3 holds G1 to within $1.4\%$ for all $\chi$ (error reduction
+$15\times$ at $\chi=1$) and reduces the out-of-sample error at G3 by $3$--$5\times$ for $\chi\le1$. At G5 the
+transfer weakens (POC-3 over-predicts by $1$--$5\%$): the pressure function $\Phi(\Lambda)$ measured
+at G3 and G5 lies systematically above the Garnier table (Fig.~\ref{fig:collapse}), i.e.\ the 2T
+pressure loss at fixed $\Lambda$ is smaller at lower $\tau$. $\Phi$ is therefore a narrow
+one-parameter family $\Phi(\Lambda;\tau)$ rather than a single curve, consistent with the separate
+$\tau=0$ tables needed earlier for planar tests at $\tau=0$.
+
+%=====================================================================
+\section{Discussion and open issues}\label{sec:disc}
+%=====================================================================
+(i) Test~6 with the Marshak boundary is unstable in our solver near $0.25$\,ns: $\rho=x^3$ vanishes at
+the wall, the adjacent layer is transparent with vanishing heat capacity, and the lagged-opacity
+linearisation couples it to the bath unstably; a Newton treatment of the exchange is the natural fix.
+(ii) Convergence orders below one in Suite~A are set by singular wall layers of the exact solutions.
+(iii) The density-peak marker fails at G5, where the largest compression sits at the shock; the flux
+marker should be used there.
+(iv) The $\tau$-dependence of $\Phi$ is the only obstacle to a single closed 2T table on the critical line.
+(v) A front detector based on half of the \emph{global} compression peak misplaces the shock whenever
+the ablation-front density spike exceeds twice the post-shock compression; we replaced it by a
+plateau-based detector, both in the diagnostics and inside the POC-3 target hydrodynamics.
+
+%=====================================================================
+\section{Conclusions}\label{sec:concl}
+%=====================================================================
+The 2T gray diffusion numerics are verified against exact non-equilibrium solutions with separate
+opacities and power-law densities. On the gold critical line the coupled solution POC-1 is a closed
+1T theory: it reproduces rad-hydro to within $0.5\%$ in shock mass for every $\omega\in[0,0.503]$ and
+$\eps\le0.35$ tested, where S--M errs by up to $2.3\%$ (shock mass) and $5.4\%$ (pressure) with the
+predicted linear dependence on $\eps$. In 2T, universal $\Lambda$ tables reduce the S--M error by up
+to $15\times$; a $\tau$-labelled table family is the remaining step.
+
+\appendix
+\section{Front asymptotics of Eqs.~(\ref{eq:f})--(\ref{eq:g})}\label{app:front}
+Near the front, $s=\xi_0-\xi\to0$, the time-derivative terms $4\tau f$, $4\tau g$ are subdominant.
+Integrating Eq.~(\ref{eq:f}) once from the front gives $\delta\xi_0f\simeq W_0g^{\alpha/4}\,df/ds$
+($W_0=\xi_0^{\omega(1+\lambda)}$) plus the coupling contribution, which is of the same order only if
+$\alpha'=\alpha$. A power-law balance requires $g^{\alpha/4}\propto s$, i.e.\ $g=C_gs^{q}$, $q=4/\alpha$.
+If $g\ll f$, Eq.~(\ref{eq:g}) gives $\delta\xi_0\,dg/ds=B'g^{1-(\alpha'+\beta)/4}f$ ($B'=B\xi_0^{-\omega(\lambda'+\mu)}$),
+hence $f=C_fs^{p}$, $p=q(\alpha'+\beta)/4-1$, consistent iff $p<q$; then $G\equiv W_0C_g^{\alpha/4}$ solves
+$p^2G^2-\delta\xi_0pG-A'=0$ ($A'=A\xi_0^{-\omega(1+\lambda')}$ if $\alpha'=\alpha$, else 0) and
+$C_f=\delta\xi_0qC_g^{(\alpha'+\beta)/4}/B'$. If $p\ge q$ the front is in equilibrium: $f\simeq g=C_gs^{q}$ with
+$G=\delta\xi_0/q$ and $f-g=\delta\xi_0qC_g^{(\alpha'+\beta)/4}s^{q(\alpha'+\beta)/4-1}/B'$, a correction of
+higher order exactly when $p>q$.
+
+\begin{thebibliography}{9}
+\bibitem{Derei2024} N.~Derei \emph{et al.},
+``The non-equilibrium Marshak wave problem in nonhomogeneous media,''
+Phys.\ Fluids \textbf{36}, 127149 (2024).
+\bibitem{Garnier2006} J.~Garnier \emph{et al.},
+``Self-similar solutions for a nonlinear radiation diffusion equation,''
+Phys.\ Plasmas \textbf{13}, 092703 (2006).
+\bibitem{Krief2023} M.~Krief, ``Piston driven shock waves in non-homogeneous planar media,'' Phys.\ Fluids \textbf{35}, 046102 (2023).
+\end{thebibliography}
+
+\end{document}
