@@ -1,0 +1,17 @@
+# LaTeX build artifacts (keep .tex sources and final .pdf only)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.out
+*.nav
+*.snm
+*.blg
+*.bcf
+*.run.xml
+
+# Local only
+Claude outputs/
