@@ -1,0 +1,682 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[mathscr]{eucal}
+\usepackage[most]{tcolorbox}
+\usepackage[margin=1in]{geometry}
+
+\newcommand{\HeV}{\text{HeV}}
+
+\title{Piecewise Self-Similar Radiation-Hydrodynamics Analytic Profiles}
+\author{Antigravity \& Tal Ramot}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\section{Wave Front and Mass Coordinates}
+All physical quantities are scaled using nanoseconds ($\text{ns}$) for time, $\text{g/cm}^2$ for mass coordinates, $\text{g/cm}^3$ for density, $\text{MBar}$ for pressure, $\text{km/s}$ for velocity, and $\text{HeV}$ for temperature.
+
+Exact physical constants (according to SI):
+\begin{center}
+\begin{tabular}{l c r}
+\hline
+Quantity & value & SI units\\
+\hline
+$c$ & $299792458$ & m / s \\
+$k_B$ & $1.380649 \times 10^{-23}$ & J / K \\
+$q$ & $1.602176634 \times 10^{-19}$ & J \\
+$h$ & $6.62607015 \times 10^{-34}$ & J s \\
+\hline
+\end{tabular}
+\end{center}
+
+Other fundemental quantities derived are:
+\begin{center}
+\begin{tabular}{l c r}
+\hline
+Quantity & Theoretical Expression (SI) & CGS Units \\ % & conversion factor (CGS) & CGS value & CGS units\\ 
+\hline
+$\HeV$ & $\frac{q}{k_B} \cdot 100$ &  K \\
+$\sigma_{SB}$ & $\frac{2\pi^5 k_B^4}{15 c^2 h^3}$ & erg/(cm$^2$ $\cdot$ s $\cdot$ K$^4$) \\
+$a$ & $\frac{4 \sigma_{SB}}{c}$ & erg/(cm$^3$ $\cdot$ K$^4$)
+\end{tabular}
+\end{center}
+
+\subsection{Case 1: $\tau=0$}
+
+\paragraph{Material model.}
+\begin{center}
+\begin{tabular}{l c r}
+\hline
+Quantity & value & CGS units\\
+\hline
+$f$ & $3.4\times10^{13}$ & erg / g\\
+$f_{\text{Kelvin}}$ & $\frac{f}{\HeV^{\beta}}$ & erg / g\\
+$\beta$ & $1.6$ & - \\
+$\mu$ & $0.14$ &  \\
+
+$g$ & $7200$ & cm$^2$ / g\\
+$g_{\text{Kelvin}}$ & $\frac{g}{\HeV^{\alpha}}$ & erg / g\\
+$\alpha$ &  1.5 & - \\
+$\lambda$ & 0.2 & - \\
+
+$\gamma$ & $1.25$ & - \\ 
+$r$ & 0.25 & - \\
+$\rho_0$ & 19.32 & g/cm$^3$\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Self Similar Constants}
+\begin{gather}
+    A = T_0 (rf)^\frac{1}{\beta} = 120472196.47695 \\
+    B = \frac{16 \sigma g}{3\beta(rf)^{\frac{4+\alpha}{\beta}}} = 1.70920e-28 \\
+    n = \frac{4+\alpha}{\beta} = \frac{55}{16} \\
+    k = 1 - \mu = 1 - 0.14 = 0.86
+\end{gather}
+
+% --- Dimensional Exponents for Parameter A (i=1) ---
+\begin{equation}
+a_1 = \frac{\mu}{\beta} = \frac{7}{80}
+\end{equation}
+
+\begin{equation}
+a_2 = \frac{2 - \mu}{\beta} = \frac{93}{80}
+\end{equation}
+
+\begin{equation}
+a_3 = -\frac{2}{\beta} - \tau = -\frac{5}{4}
+\end{equation}
+
+% --- Dimensional Exponents for Parameter B (i=2) ---
+\begin{equation}
+b_1 = \frac{\beta(2 + \lambda) - \mu(4 + \alpha)}{\beta} = \frac{55}{32}
+\end{equation}
+
+\begin{equation}
+b_2 = \frac{2\beta - \beta\lambda - 8 - 2\alpha + \mu(4 + \alpha)}{\beta} = -\frac{723}{160}
+\end{equation}
+
+\begin{equation}
+b_3 = \frac{8 - 3\beta + 2\alpha}{\beta} = \frac{31}{8}
+\end{equation}
+
+% --- Similarity Variable Exponents ---
+\begin{equation}
+a = \frac{2\beta - \beta\lambda - 8 - 2\alpha + \mu(4+\alpha)}{4 + 2\lambda - 4\mu} = -\frac{245}{128}
+\end{equation}
+
+\begin{equation}
+b = \frac{\mu - 2}{4 + 2\lambda - 4\mu} = -\frac{31}{64}
+\end{equation}
+
+\begin{equation}
+c = \frac{3\mu - 2\lambda - 2 + \tau\left(2(\beta - \alpha - 4) - \beta\lambda + \mu(4+\alpha)\right)}{4 + 2\lambda - 4\mu} = -\frac{33}{64}
+\end{equation}
+
+% --- Profile Exponents for Specific Volume ---
+\begin{equation}
+a_v = \frac{2\beta - 4 - \alpha}{2 + \lambda - 2\mu} = -\frac{115}{96}
+\end{equation}
+
+\begin{equation}
+b_v = \frac{-1}{2 + \lambda - 2\mu} = -\frac{25}{48}
+\end{equation}
+
+\begin{equation}
+c_v = \frac{1 - \tau(4 + \alpha - 2\beta)}{2 + \lambda - 2\mu} = \frac{25}{48}
+\end{equation}
+
+% --- Profile Exponents for Fluid Velocity ---
+\begin{equation}
+a_u = \frac{\beta(2 + \lambda) - \mu(4 + \alpha)}{4 + 2\lambda - 4\mu} = \frac{275}{384}
+\end{equation}
+
+\begin{equation}
+b_u = \frac{-mu}{4 + 2\lambda - 4\mu} = -\frac{7}{192}
+\end{equation}
+
+\begin{equation}
+c_u = \frac{\tau\left(\beta(2 + \lambda) - \mu(4 + \alpha)\right) + \mu}{4 + 2\lambda - 4\mu} = \frac{7}{192}
+\end{equation}
+
+% --- Profile Exponents for Pressure ---
+\begin{equation}
+a_p = \frac{\beta\lambda + 4 + \alpha - \mu(4 + \alpha)}{2 + \lambda - 2\mu} = \frac{505}{192}
+\end{equation}
+
+\begin{equation}
+b_p = \frac{1 - \mu}{2 + \lambda - 2\mu} = \frac{43}{96}
+\end{equation}
+
+\begin{equation}
+c_p = \frac{\tau\left(\beta\lambda + 4 + \alpha - \mu(4 + \alpha)\right) + \mu - 1}{2 + \lambda - 2\mu} = -\frac{43}{96}
+\end{equation}
+
+\subsection{Wave Coordinate Normalization Variables}
+The ablated mass coordinate $m_f(t)$ and shocked mass coordinate $m_s(t)$ grow as exact power laws in time:
+\begin{gather}
+    m_f(t) = \xi_f A^{-a} B^{-b} t^{-c} \approx 0.00102 \left(\frac{t}{\text{ns}}\right)^{\frac{33}{64}} \quad \text{g/cm}^2 \\
+    m_s(t) = m_{s0} \left(\frac{t}{\text{ns}}\right)^{\frac{149}{192}} \approx 0.01209 \left(\frac{t}{\text{ns}}\right)^{\frac{149}{192}} \quad \text{g/cm}^2
+\end{gather}
+where $\xi_s$ is the shock similarity front coordinate:
+\begin{equation}
+    \xi_s = 1.67133
+\end{equation}
+So we can define the normalized mass coordinates $y = m/m_f(t)$ and $y_s = m/m_s(t)$ directly as:
+\begin{gather}
+    y = \frac{m}{m_f(t)} \approx 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}} \\
+    y_s = \frac{m}{m_s(t)} \approx 82.68924 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{149}{192}}
+\end{gather}
+
+\section{Explicit Subsonic Ablation Profiles ($m < m_f(t)$)}
+
+\subsection{Fluid Velocity $u(m,t)$}
+\begin{enumerate}
+    \item \textbf{Dimensionless Fit Function}:
+    Using the optimal Candidate 12 (Asymptotic Blend 10-Parameter 4-Power model):
+    $$U(y) \approx W(y) U_{\text{left}}(y) + (1 - W(y)) U_{\text{right}}(y)$$
+    where:
+    $$U_{\text{left}}(y) = -9.08174 + 36.01840 y^{0.63620} - 50.00000 y^{2 0.63620} - 50.00000 y^{3 0.63620} - 50.00000 y^{4 0.63620}$$
+    $$U_{\text{right}}(y) = -0.00002 - 3.67043 (1-y) + 10.19776 (1-y)^2 - 20.00000 (1-y)^3 + 13.44204 (1-y)^4$$
+    $$W(y) = \frac{1 - y}{1 + \left( y / 0.17525 \right)^4}$$
+    
+    \item \textbf{Theoretical Scaling}:
+    $$u(m,t) = U(y) \, A^{a_u} \, B^{b_u} \, t^{c_u} = U(y) \, A^{\frac{275}{384}} \, B^{-\frac{7}{192}} \, t^{\frac{7}{192}}$$
+    
+    \item \textbf{Parametrized Shape}:
+    $$u(m,t) \approx U(y) \, A^{\frac{275}{384}} \, B^{-\frac{7}{192}} \, t^{\frac{7}{192}}$$
+    
+    \item \textbf{Substitution of scaling constants and units}:
+    Using physical conversions ($u_{\text{scale}} \approx 29.60156 \text{ km/s}$):
+    $$u(m,t) \approx U(y) \cdot 29.60156 \, \left(\frac{t}{\text{ns}}\right)^{\frac{7}{192}} \quad \text{km/s}$$
+    
+    \item \textbf{Fully Substituted CGS function}:
+    Substituting $y \approx 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}}$:
+    $$u(m,t) \approx \left[ W(y) u_{\text{left}}(y) + (1-W(y)) u_{\text{right}}(y) \right] \, \left(\frac{t}{\text{ns}}\right)^{\frac{7}{192}} \quad \text{km/s}$$
+    where:
+    $$u_{\text{left}}(y) = -268.83367 + 1066.20065 y^{0.63620} - 1480.07779 y^{2 0.63620} - 1480.07779 y^{3 0.63620} - 1480.07779 y^{4 0.63620}$$
+    $$u_{\text{right}}(y) = -0.00048 - 108.65051 (1-y) + 301.86956 (1-y)^2 - 592.03112 (1-y)^3 + 397.90522 (1-y)^4$$
+    with $W(y) = \frac{1 - y}{1 + \left( y / 0.17525 \right)^4}$.
+\end{enumerate}
+
+\subsection{Specific Volume $v(m,t)$}
+\begin{enumerate}
+    \item \textbf{Dimensionless Fit Function}:
+    $$V(y) \approx 726.38441 \, (1 - y)^{58.47054}$$
+    \item \textbf{Theoretical Scaling}:
+    $$v(m,t) = V(y) \, A^{a_v} \, B^{b_v} \, t^{c_v} = V(y) \, A^{-\frac{115}{96}} \, B^{-\frac{25}{48}} \, t^{\frac{25}{48}}$$
+    \item \textbf{Parametrized Shape}:
+    $$v(m,t) \approx 726.38441 (1 - y)^{58.47054} \, A^{-\frac{115}{96}} \, B^{-\frac{25}{48}} \, t^{\frac{25}{48}}$$
+    \item \textbf{Substitution of scaling constants and units}:
+    Using physical conversions ($v_{\text{scale}} \approx 1.24268 \text{ cm}^3/\text{g}$):
+    $$v(m,t) \approx 726.38441 (1 - y)^{58.47054} \cdot 1.24268 \, \left(\frac{t}{\text{ns}}\right)^{\frac{25}{48}} \quad \text{cm}^3/\text{g}$$
+    $$\approx 902.66111 \, (1 - y)^{58.47054} \, \left(\frac{t}{\text{ns}}\right)^{\frac{25}{48}} \quad \text{cm}^3/\text{g}$$
+    \item \textbf{Fully Substituted CGS function}:
+    Substituting $y \approx 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}}$:
+    $$v(m,t) \approx 902.66111 \left(1 - 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}}\right)^{58.47054} \, \left(\frac{t}{\text{ns}}\right)^{\frac{25}{48}} \quad \text{cm}^3/\text{g}$$
+\end{enumerate}
+
+\subsection{Pressure $p(m,t)$}
+\begin{enumerate}
+    \item \textbf{Dimensionless Fit Function}:
+    Using the optimal Candidate 4 (Power Law $y=1$ 3-Term 6-Parameter model):
+    $$P(y) \approx 0.38708 - 0.19041 \, (1-y)^{0.50096} - 0.18302 \, (1-y)^{1.54775} - 0.01165 \, (1-y)^{7.59373}$$
+    
+    \item \textbf{Theoretical Scaling}:
+    $$p(m,t) = P(y) \, A^{a_p} \, B^{b_p} \, t^{c_p} = P(y) \, A^{\frac{505}{192}} \, B^{\frac{43}{96}} \, t^{-\frac{43}{96}}$$
+    
+    \item \textbf{Parametrized Shape}:
+    $$p(m,t) \approx P(y) \, A^{\frac{505}{192}} \, B^{\frac{43}{96}} \, t^{-\frac{43}{96}}$$
+    
+    \item \textbf{Substitution of scaling constants and units}:
+    Using physical conversions ($p_{\text{scale}} \approx 7.05133 \text{ MBar}$):
+    $$p(m,t) \approx P(y) \cdot 7.05133 \, \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{96}} \quad \text{MBar}$$
+    
+    \item \textbf{Fully Substituted CGS function}:
+    Substituting $y \approx 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}}$:
+    $$p(m,t) \approx \left[ 2.72945 - 1.34262 (1-y)^{0.50096} - 1.29050 (1-y)^{1.54775} - 0.08218 (1-y)^{7.59373} \right] \, \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{96}} \quad \text{MBar}$$
+\end{enumerate}
+
+\subsection{Temperature $T(m,t)$}
+\begin{enumerate}
+    \item \textbf{Dimensionless Fit Function}:
+    $$T(y) \approx \left[ (1 - y)(1 + 0.20287 y) \right]^{\frac{10}{39}}$$
+    \item \textbf{Theoretical Scaling}:
+    $$T(m,t) = T(y) \, T_0$$
+    \item \textbf{Parametrized Shape}:
+    $$T(m,t) \approx \left[ (1 - y)(1 + 0.20287 y) \right]^{\frac{10}{39}} \, T_0$$
+    \item \textbf{Substitution of scaling constants and units}:
+    Using physical boundary drive ($T_0 = 1.00000 \text{ HeV}$):
+    $$T(m,t) \approx 1.00000 \, \left[ (1 - y)(1 + 0.20287 y) \right]^{\frac{10}{39}} \quad \text{HeV}$$
+    \item \textbf{Fully Substituted CGS function}:
+    Substituting $y \approx 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}}$:
+    $$T(m,t) \approx 1.00000 \, \left[ \left(1 - 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}}\right)\left(1 + 199.11007 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}}\right) \right]^{\frac{10}{39}} \quad \text{HeV}$$
+\end{enumerate}
+
+\subsection{Density $\rho(m,t)$}
+\textit{Note: The subsonic density profile diverges sharply at the ablation front ($\xi \to 1$), so instead of independently fitting $\tilde{\rho}(\xi)$, we compute it explicitly using the equation of state (EOS) along with the well-behaved analytical fits for pressure $p(m,t)$ and temperature $T(m,t)$.}
+\begin{enumerate}
+    \item \textbf{Theoretical relation}:
+    $$\rho(m,t) = \left( \frac{r \, f \, T(m,t)^\beta}{p(m,t)} \right)^{\frac{1}{\mu-1}}$$
+    \item \textbf{CGS Parametrized form}:
+    $$\rho(m,t) = \left( \frac{r \, f_{\text{Kelvin}} \, T(m,t)^\beta}{p(m,t)} \right)^{\frac{1}{\mu-1}}$$
+    \item \textbf{Fully Substituted CGS function}:
+    Substituting the actual dimensional fits of $T(m,t)$ and $p(m,t)$ (where $r=0.25$, $\beta=1.6$, $\mu=0.14$) yields the final explicit solution:
+    $$\rho(m,t) \approx 4.03377 \cdot \left[ \frac{T(m,t)^{1.6}}{p(m,t)} \right]^{-1.16279} \quad \text{g/cm}^3$$
+\end{enumerate}
+
+\section{Explicit Shock compressed Profiles ($m_f(t) < m < m_s(t)$)}
+
+\subsection{Fluid Velocity $u(m,t)$}
+\begin{enumerate}
+    \item \textbf{Dimensionless Fit Function}:
+    Using the optimal Candidate 3 (3-Parameter Power Law):
+    $$U(y_s) \approx 0.96888 + 0.18376 \, y_s^{0.59966}$$
+    
+    \item \textbf{Theoretical Scaling}:
+    $$u(m,t) = U(y_s) \, v_0^{\frac{1}{2}} \, p_0^{\frac{1}{2}} \, t^{\frac{\tau}{2}}$$
+    
+    \item \textbf{Parametrized Shape}:
+    $$u(m,t) \approx U(y_s) \, v_0^{\frac{1}{2}} \, p_0^{\frac{1}{2}} \, t^{\frac{\tau}{2}}$$
+    
+    \item \textbf{Substitution of scaling constants and units}:
+    Using physical conversions ($u_{\text{scale}} \approx 3.74525 \text{ km/s}$):
+    $$u(m,t) \approx U(y_s) \cdot 3.74525 \, \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{192}} \quad \text{km/s}$$
+    
+    \item \textbf{Fully Substituted CGS function}:
+    Substituting $y_s \approx 82.68924 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{149}{192}}$:
+    $$u(m,t) \approx \left[ 3.62869 + 0.68824 \left(y_s\right)^{0.59966} \right] \, \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{192}} \quad \text{km/s}$$
+\end{enumerate}
+
+\subsection{Pressure $p(m,t)$}
+\begin{enumerate}
+    \item \textbf{Dimensionless Fit Function}:
+    $$P(y_s) \approx 1.0 + 0.49535 \, y_s^{1.13315}$$
+    
+    \item \textbf{Theoretical Scaling}:
+    $$p(m,t) = P(y_s) \, p_0 \, t^\tau$$
+    
+    \item \textbf{Parametrized Shape}:
+    $$p(m,t) \approx P(y_s) \, p_0 \, t^\tau$$
+    
+    \item \textbf{Substitution of scaling constants and units}:
+    Using physical conversions ($p_0 = 2.71000 \text{ MBar}$):
+    $$p(m,t) \approx 2.71000 \, P(y_s) \, \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{96}} \quad \text{MBar}$$
+    
+    \item \textbf{Fully Substituted CGS function}:
+    Substituting $y_s \approx 82.68924 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{149}{192}}$:
+    $$p(m,t) \approx \left[ 2.71000 + 1.34240 \, y_s^{1.13315} \right] \, \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{96}} \quad \text{MBar}$$
+\end{enumerate}
+
+\subsection{Density $\rho(m,t)$}
+In the shock compressed region under the \texttt{FIT\_RHO\_AROUND\_PISTON} option, the density profile is piecewise. Near the piston ($y_s < 0.1$), the density is fitted directly to capture the high-compression boundary behavior. Near the shock front ($y_s \ge 0.1$), the density is derived algebraically from the equation of state (EOS) using the fitted temperature and pressure profiles to ensure thermodynamic consistency.
+\begin{enumerate}
+    \item \textbf{Dimensionless Fit Function}:
+    $$\rho(y_s) \approx \begin{cases} 
+        \rho_s + (\rho_0 - \rho_s) (1 - y_s^{0.45561})^{0.69201} & \text{for } y_s < 0.1 \\
+        \left( \frac{P(y_s)}{r \, f_{\text{dim}} \, T(y_s)^\beta} \right)^{\frac{1}{1-\mu}} & \text{for } y_s \ge 0.1 
+    \end{cases}$$
+    
+    \item \textbf{Theoretical Scaling}:
+    $$\rho(m,t) = \frac{1}{v_0} \, \rho(y_s) = \rho_0 \, \rho(y_s)$$
+    
+    \item \textbf{Substitution of scaling constants and units}:
+    Using physical density $\rho_0 = 19.32 \text{ g/cm}^3$:
+    $$\rho(m,t) \approx 19.32 \, \rho(y_s) \quad \text{g/cm}^3$$
+    
+    \item \textbf{Fully Substituted CGS function}:
+    Substituting $y_s \approx 82.68924 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{149}{192}}$:
+    $$\rho(m,t) \approx \begin{cases}
+        19.32000 \left[ 9.00000 + (0.00012 - 9.00000) (1 - y_s^{0.45561})^{0.69201} \right] & \text{for } y_s < 0.1 \\
+        \left( \frac{p(m,t)}{r \, f_{\text{Kelvin}} \, T(m,t)^\beta} \right)^{\frac{1}{1-\mu}} & \text{for } y_s \ge 0.1 
+    \end{cases} \quad \text{g/cm}^3$$
+\end{enumerate}
+
+\subsection{Temperature $T(m,t)$}
+Complementary to the density profile, the temperature is piecewise. Near the piston ($y_s < 0.1$), the temperature is derived algebraically from the EOS. Near the front ($y_s \ge 0.1$), the temperature is fitted directly using the optimal Candidate 2 (Double Power Law model) to capture the thermal structure accurately.
+\begin{enumerate}
+    \item \textbf{Dimensionless Fit Function}:
+    $$T(y_s) \approx \begin{cases}
+        \left( \frac{P(y_s) \, \rho(y_s)^{\mu-1}}{r \, f_{\text{dim}}} \right)^{\frac{1}{\beta}} & \text{for } y_s < 0.1 \\
+        T_s - 6.82764 (1 - y_s)^{-1.06205} + 8.03503 (1 - y_s)^{0.99688} & \text{for } y_s \ge 0.1
+    \end{cases}$$
+    
+    \item \textbf{CGS Parametrized form} (derived from CGS EOS in Kelvin):
+    $$T(m,t) \approx \begin{cases}
+        \left( \frac{p(m,t) \, \rho(m,t)^{\mu-1}}{r \, f_{\text{Kelvin}}} \right)^{\frac{1}{\beta}} & \text{for } y_s < 0.1 \\
+        T_{\text{scale\_Kelvin}} \left[ T_s - 6.82764 (1 - y_s)^{-1.06205} + 8.03503 (1 - y_s)^{0.99688} \right] \, \left(\frac{t}{\text{ns}}\right)^{T_{pow}} & \text{for } y_s \ge 0.1
+    \end{cases} \quad \text{Kelvin}$$
+    
+    \item \textbf{Fully Substituted CGS function}:
+    Substituting the fitted coefficients (where $T_s = 0.00380$):
+    $$T(m,t) \approx \begin{cases}
+        \left( \frac{p(m,t) \, \rho(m,t)^{-0.86}}{0.25 \cdot 6730.91} \right)^{0.625} & \text{for } y_s < 0.1 \\
+        115642.73611 \left[ 0.00380 - 6.82764 (1 - y_s)^{-1.06205} + 8.03503 (1 - y_s)^{0.99688} \right] \, \left(\frac{t}{\text{ns}}\right)^{0.13717} & \text{for } y_s \ge 0.1
+    \end{cases} \quad \text{Kelvin}$$
+\end{enumerate}
+
+\section{Boxed Summary of Piecewise Profiles}
+
+\subsection{Subsonic Ablation Region ($m < m_f(t)$)}
+\begin{gather}
+    \boxed{ m_f(t) \approx 0.00102 \left(\frac{t}{\text{ns}}\right)^{\frac{33}{64}} \quad \text{g/cm}^2 } \\
+    \boxed{ y = 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}} } \\
+    \boxed{ u(m,t) \approx \left[ W(y) u_{\text{left}}(y) + (1-W(y)) u_{\text{right}}(y) \right] \, \left(\frac{t}{\text{ns}}\right)^{\frac{7}{192}}\quad\text{km/s} } \\
+    \text{where: } \begin{cases}
+        u_{\text{left}}(y) = -268.83367 + 1066.20065 y^{0.63620} - 1480.07779 y^{2 0.63620} - 1480.07779 y^{3 0.63620} - 1480.07779 y^{4 0.63620} \\
+        u_{\text{right}}(y) = -0.00048 - 108.65051 (1-y) + 301.86956 (1-y)^2 - 592.03112 (1-y)^3 + 397.90522 (1-y)^4 \\
+        W(y) = \frac{1 - y}{1 + \left( y / 0.17525 \right)^4}
+    \end{cases} \nonumber \\
+    \boxed{ v(m,t) \approx 902.66111 \left(1 - 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}}\right)^{58.47054} \, \left(\frac{t}{\text{ns}}\right)^{\frac{25}{48}}\quad\text{cm}^3/\text{g} } \\
+    \boxed{ p(m,t) \approx \left[ 2.72945 - 1.34262 (1-y)^{0.50096} - 1.29050 (1-y)^{1.54775} - 0.08218 (1-y)^{7.59373} \right] \, \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{96}}\quad\text{MBar} } \\
+    \boxed{ T(m,t) \approx 1.00000 \, \left[ \left(1 - 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}}\right)\left(1 + 199.11007 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}}\right) \right]^{\frac{10}{39}}\quad\text{HeV} } \\
+    \boxed{ \rho(m,t) \approx 4.03377 \cdot \left[ \frac{T(m,t)^{1.6}}{p(m,t)} \right]^{-1.16279} \quad \text{g/cm}^3 }
+\end{gather}
+
+\subsection{Shock Compressed Region ($m_f(t) \le m < m_s(t)$)}
+\begin{gather}
+    \boxed{ m_s(t) \approx 0.01209 \left(\frac{t}{\text{ns}}\right)^{\frac{149}{192}} \quad \text{g/cm}^2 } \\
+    \boxed{ y_s = 82.68924 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{149}{192}} } \\
+    \boxed{ u(m,t) \approx \left[ 3.62869 + 0.68824 \left(y_s\right)^{0.59966} \right] \, \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{192}}\quad\text{km/s} } \\
+    \boxed{ p(m,t) \approx \left[ 2.71000 + 1.34240 \, y_s^{1.13315} \right] \, \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{96}}\quad\text{MBar} } \\
+    \boxed{ \rho(m,t) \approx \begin{cases}
+        19.32000 \left[ 9.00000 + (0.00012 - 9.00000) (1 - y_s^{0.45561})^{0.69201} \right] & \text{for } y_s < 0.1 \\
+        \left( \frac{p(m,t)}{0.25 \cdot 6730.91 \cdot T(m,t)^{1.6}} \right)^{-1.16279} & \text{for } y_s \ge 0.1 
+    \end{cases} \quad \text{g/cm}^3 } \\
+    \boxed{ T(m,t) \approx \begin{cases}
+        \left( \frac{p(m,t) \, \rho(m,t)^{-0.86}}{0.25 \cdot 6730.91} \right)^{0.625} & \text{for } y_s < 0.1 \\
+        115642.73611 \left[ 0.00380 - 6.82764 (1 - y_s)^{-1.06205} + 8.03503 (1 - y_s)^{0.99688} \right] \, \left(\frac{t}{\text{ns}}\right)^{0.13717} & \text{for } y_s \ge 0.1
+    \end{cases} \quad \text{Kelvin} }
+\end{gather}
+
+\section{Parametrized Scaling Profiles}
+
+\subsection{Subsonic Ablation Region ($m < m_f(t)$)}
+In this section, profiles are written using fully evaluated numerical prefactors:
+\begin{gather}
+    u(m,t) \approx 29.60156 U_h(y) \left(\frac{t}{\text{ns}}\right)^{\frac{7}{192}} \quad \text{km/s} \\
+    \text{where: } \begin{cases}
+        U_h(y) = W(y) U_{\text{left}}(y) + (1-W(y)) U_{\text{right}}(y) \\
+        U_{\text{left}}(y) = -9.08174 + 36.01840 y^{0.63620} - 50.00000 y^{2 0.63620} - 50.00000 y^{3 0.63620} - 50.00000 y^{4 0.63620} \\
+        U_{\text{right}}(y) = -0.00002 - 3.67043 (1-y) + 10.19776 (1-y)^2 - 20.00000 (1-y)^3 + 13.44204 (1-y)^4 \\
+        W(y) = \frac{1 - y}{1 + \left( y / 0.17525 \right)^4}
+    \end{cases} \nonumber \\
+    v(m,t) \approx 1.24268 V_h(y) \left(\frac{t}{\text{ns}}\right)^{\frac{25}{48}} \quad \text{cm}^3/\text{g} \\
+    \text{where: } V_h(y) = 726.38441 \, (1 - y)^{58.47054} \nonumber \\
+    p(m,t) \approx 7.05133 P_h(y) \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{96}} \quad \text{MBar} \\
+    \text{where: } P_h(y) = 0.38708 - 0.19041 \, (1-y)^{0.50096} - 0.18302 \, (1-y)^{1.54775} - 0.01165 \, (1-y)^{7.59373} \nonumber \\
+    T(m,t) \approx 1.16045 \times 10^{6} T_h(y) \quad \text{Kelvin} \\
+    \text{where: } T_h(y) = \left[ (1 - y)(1 + 0.20287 y) \right]^{\frac{10}{39}} \nonumber \\
+    \rho(m,t) \approx 4.03377 \rho_h(y) \left(\frac{t}{\text{ns}}\right)^{-\frac{25}{48}} \quad \text{g/cm}^3 \\
+    \text{where: } \rho_h(y) = \left[ \frac{T_h(y)^{1.6}}{P_h(y)} \right]^{-1.16279} \nonumber
+\end{gather}
+
+\subsection{Shock Compressed Region ($m_f(t) \le m < m_s(t)$)}
+In this section, profiles are written using fully evaluated numerical prefactors:
+\begin{gather}
+    u(m,t) \approx 3.74525 U_s(y_s) \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{192}} \quad \text{km/s} \\
+    \text{where: } U_s(y_s) = 0.96888 + 0.18376 \, y_s^{0.59966} \nonumber \\
+    p(m,t) \approx 2.71000 P_s(y_s) \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{96}} \quad \text{MBar} \\
+    \text{where: } P_s(y_s) = 1.0 + 0.49535 \, y_s^{1.13315} \nonumber \\
+    \rho(m,t) \approx 19.32000 \rho_s(y_s) \quad \text{g/cm}^3 \\
+    \text{where: } \rho_s(y_s) = \begin{cases}
+        9.00000 + (0.00012 - 9.00000) (1 - y_s^{0.45561})^{0.69201} & \text{for } y_s < 0.1 \\
+        \left( \frac{P_s(y_s)}{T_s(y_s)^{1.6}} \right)^{1.16279} & \text{for } y_s \ge 0.1
+    \end{cases} \nonumber \\
+    T(m,t) \approx 115642.73611 T_s(y_s) \left(\frac{t}{\text{ns}}\right)^{0.13717} \quad \text{Kelvin} \\
+    \text{where: } T_s(y_s) = \begin{cases}
+        \left( P_s(y_s) \rho_s(y_s)^{-0.86} \right)^{0.625} & \text{for } y_s < 0.1 \\
+        0.00380 - 6.82764 (1 - y_s)^{-1.06205} + 8.03503 (1 - y_s)^{0.99688} & \text{for } y_s \ge 0.1
+    \end{cases} \nonumber
+\end{gather}
+
+\newpage
+\section{Unified Full Solution Profiles \& Fits}
+We can construct the full solution profiles valid over the entire spatial domain ($m \ge 0$) at any time $t > 0$ using the wave front limits:
+\begin{gather}
+    m_f(t) \approx 0.00102 \left(\frac{t}{\text{ns}}\right)^{\frac{33}{64}} \quad \text{g/cm}^2 \\
+    m_s(t) \approx 0.01209 \left(\frac{t}{\text{ns}}\right)^{\frac{149}{192}} \quad \text{g/cm}^2 \\
+    y_h = \frac{m}{m_f(t)} \approx 981.45247 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{33}{64}} \\
+    y_s = \frac{m}{m_s(t)} \approx 82.68924 \left(\frac{m}{\text{g/cm}^2}\right) \left(\frac{t}{\text{ns}}\right)^{-\frac{149}{192}}
+\end{gather}
+
+\subsection{Unified Fluid Velocity $u(m,t)$}
+\begin{equation}
+\boxed{
+    u(m,t) \approx \begin{cases}
+        29.60156 U_h(y_h) \left(\frac{t}{\text{ns}}\right)^{\frac{7}{192}} & \text{for } m < m_f(t) \\
+        3.74525 U_s(y_s) \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{192}} & \text{for } m_f(t) \le m \le m_s(t) \\
+        0 & \text{for } m > m_s(t)
+    \end{cases} \quad \text{km/s}
+}
+\end{equation}
+where:
+\begin{itemize}
+    \item $U_h(y_h) = W(y_h) U_{\text{left}}(y_h) + (1-W(y_h)) U_{\text{right}}(y_h)$ as defined in 5.1 \quad [Avg Err: 3.031\%, Max Err: 90.838\%]
+    \item $U_s(y_s) = 0.96888 + 0.18376 \, y_s^{0.59966}$ as defined in 5.2 \quad [Avg Err: 0.019\%, Max Err: 0.350\%]
+\end{itemize}
+
+\subsection{Unified Pressure $p(m,t)$}
+\begin{equation}
+\boxed{
+    p(m,t) \approx \begin{cases}
+        7.05133 P_h(y_h) \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{96}} & \text{for } m < m_f(t) \\
+        2.71000 P_s(y_s) \left(\frac{t}{\text{ns}}\right)^{-\frac{43}{96}} & \text{for } m_f(t) \le m \le m_s(t) \\
+        10^{-6} & \text{for } m > m_s(t)
+    \end{cases} \quad \text{MBar}
+}
+\end{equation}
+where:
+\begin{itemize}
+    \item $P_h(y_h) = 0.38708 - 0.19041 \, (1-y_h)^{0.50096} - 0.18302 \, (1-y_h)^{1.54775} - 0.01165 \, (1-y_h)^{7.59373}$ \quad [Avg Err: 0.212\%, Max Err: 37.595\%]
+    \item $P_s(y_s) = 1.0 + 0.49535 \, y_s^{1.13315}$ \quad [Avg Err: 0.136\%, Max Err: 0.307\%]
+\end{itemize}
+
+\subsection{Unified Density $\rho(m,t)$}
+\begin{equation}
+\boxed{
+    \rho(m,t) \approx \begin{cases}
+        4.03377 \rho_h(y_h) \left(\frac{t}{\text{ns}}\right)^{-\frac{25}{48}} & \text{for } m < m_f(t) \\
+        19.32000 \rho_s(y_s) & \text{for } m_f(t) \le m \le m_s(t) \\
+        19.32000 & \text{for } m > m_s(t)
+    \end{cases} \quad \text{g/cm}^3
+}
+\end{equation}
+where:
+\begin{itemize}
+    \item $\rho_h(y_h) = \left[ \frac{T_h(y_h)^{1.6}}{P_h(y_h)} \right]^{-1.16279}$ \quad [Avg Err: 0.648\%, Max Err: 42.195\%]
+    \item $\rho_s(y_s) = \begin{cases}
+        9.00000 + (0.00012 - 9.00000) (1 - y_s^{0.45561})^{0.69201} & \text{for } y_s < 0.1 \\
+        \left( \frac{P_s(y_s)}{T_s(y_s)^{1.6}} \right)^{1.16279} & \text{for } y_s \ge 0.1
+    \end{cases}$ \quad [Avg Err: 0.075\%, Max Err: 17.103\%]
+\end{itemize}
+
+\subsection{Unified Temperature $T(m,t)$}
+\begin{equation}
+\boxed{
+    T(m,t) \approx \begin{cases}
+        1.16045 \times 10^{6} T_h(y_h) & \text{for } m < m_f(t) \\
+        115642.73611 T_s(y_s) \left(\frac{t}{\text{ns}}\right)^{0.13717} & \text{for } m_f(t) \le m \le m_s(t) \\
+        0 & \text{for } m > m_s(t)
+    \end{cases} \quad \text{Kelvin}
+}
+\end{equation}
+where:
+\begin{itemize}
+    \item $T_h(y_h) = \left[ (1 - y_h)(1 + 0.20287 y_h) \right]^{\frac{10}{39}}$ \quad [Avg Err: 0.261\%, Max Err: 13.258\%]
+    \item $T_s(y_s) = \begin{cases}
+        \left( P_s(y_s) \rho_s(y_s)^{-0.86} \right)^{0.625} & \text{for } y_s < 0.1 \\
+        0.00380 - 6.82764 (1 - y_s)^{-1.06205} + 8.03503 (1 - y_s)^{0.99688} & \text{for } y_s \ge 0.1
+    \end{cases}$ \quad [Avg Err: 0.106\%, Max Err: 8.129\%]
+\end{itemize}
+\section{Eulerian Coordinate Transformations}
+In the Lagrangian coordinate system, physical variables are expressed in terms of the mass coordinate $m$ and time $t$. To transition to Eulerian coordinates, we define the absolute spatial position $x(m,t)$ by integrating the specific volume $v(m,t)$ relative to a reference front location:
+\begin{equation}
+    x(m,t) = x_{\text{ref}}(t) + \int_{m_{\text{ref}}}^{m} v(m',t) \, dm'
+\end{equation}
+
+\subsection{Wave Front Trajectories and Position Scales}
+The time-dependent trajectories of the boundaries and shock interfaces are expressed using fully substituted physical constants and scales evaluated at $t = 1\text{ ns}$.
+
+\begin{enumerate}
+    \item \textbf{Ablation Front / Piston Interface position} $x_{af}(t)$:
+    The ablation front lies at the boundary of the subsonic region, which maps to $y_s = y_{mf} \approx 0.08425$ in the shock coordinates. Its position scale is determined by the shock integration factor:
+    \begin{equation}
+        x_{af}(t) = \text{pos\_scale}_s(t) \left[ (1-\omega)\xi_{mf} V(y_{mf}) + \frac{2-\omega}{\tau_s+2} U(y_{mf}) \right]
+    \end{equation}
+    Substituting physical values yields the CGS trajectory:
+    \begin{equation}
+        x_{af}(t) \approx 5.12397 \times 10^{-4} \left(\frac{t}{\text{ns}}\right)^{\frac{149}{192}} \quad \text{cm}
+    \end{equation}
+
+    \item \textbf{Ablation Boundary position} $x_b(t)$:
+    The ablation boundary corresponds to the zero-mass coordinate $m=0$. Its position is obtained by integrating specific volume from the ablation front to $m=0$:
+    \begin{equation}
+        x_b(t) = x_{af}(t) + C_{\text{pos}}(t) \, U_0
+    \end{equation}
+    where $C_{\text{pos}}(t) = \frac{A^{a_u} B^{b_u} t^{c_u+1}}{c_u+1}$. Substituting the physical values (with $U_0 \approx -9.08174$) yields:
+    \begin{equation}
+        x_b(t) \approx 5.12397 \times 10^{-4} \left(\frac{t}{\text{ns}}\right)^{\frac{149}{192}} - 3.01147 \times 10^{-2} \left(\frac{t}{\text{ns}}\right)^{\frac{199}{192}} \quad \text{cm}
+    \end{equation}
+
+    \item \textbf{Shock Piston position} $x_p(t)$:
+    The piston driving the shock corresponds to the inner boundary of the shock-compressed region ($m = 0$ in shock mass coordinates, or $y_s = 0$). Its position trajectory scales as:
+    \begin{equation}
+        x_p(t) = \text{pos\_scale}_s(t) \left( \frac{2-\omega}{\tau_s+2} \right) U(0)
+    \end{equation}
+    Substituting the initial shock velocity factor $U_0 \approx + 0.96550$ yields:
+    \begin{equation}
+        x_p(t) \approx 4.65959 \times 10^{-4} \left(\frac{t}{\text{ns}}\right)^{\frac{149}{192}} \quad \text{cm}
+    \end{equation}
+
+    \item \textbf{Shock Front position} $x_s(t)$:
+    The outer edge of the shock wave ($m = m_s(t)$, or $y_s = 1$) moves according to:
+    \begin{equation}
+        x_s(t) = \text{pos\_scale}_s(t) \left[ (1-\omega)\xi_s V_s + \frac{2-\omega}{\tau_s+2} U_s \right]
+    \end{equation}
+    Substituting the shock coordinate $\xi_s = 1.67133$ and the fitted boundary values yields:
+    \begin{equation}
+        x_s(t) \approx 6.25956 \times 10^{-4} \left(\frac{t}{\text{ns}}\right)^{\frac{149}{192}} \quad \text{cm}
+    \end{equation}
+\end{enumerate}
+
+\subsection{General Position Mapping $x(m,t)$}
+The absolute Eulerian coordinate $x(m,t)$ is defined piecewise across the spatial domain based on the normalized similarity variables $y$ and $y_s$:
+
+\begin{enumerate}
+    \item \textbf{Subsonic Ablation Region} ($m \le m_f(t)$):
+    \begin{equation}
+        x_{\text{sub}}(m,t) = x_{af}(t) + C_{\text{pos}}(t) \left[ U_h(y) - c \, \xi(m) V_h(y) \right]
+    \end{equation}
+    Substituting $c = -33/64$ and the CGS scales yields:
+    \begin{equation}
+        x_{\text{sub}}(m,t) \approx 5.12397 \times 10^{-4} \left(\frac{t}{\text{ns}}\right)^{\frac{149}{192}} + 2.85603 \times 10^{-3} \left(\frac{t}{\text{ns}}\right)^{\frac{199}{192}} \left[ U_h(y) + \frac{33}{64} \xi(m) V_h(y) \right] \quad \text{cm}
+    \end{equation}
+    where $y = m/m_f(t)$, and $\xi(m) = m \cdot \text{xsi\_over\_m}(t)$.
+
+    \item \textbf{Shock Compressed Region} ($m_f(t) < m \le m_s(t)$):
+    \begin{equation}
+        x_{\text{shock}}(m,t) = \text{pos\_scale}_s(t) \left[ (1-\omega)\xi(m) V_s(y_s) + \frac{2-\omega}{\tau_s+2} U_s(y_s) \right]
+    \end{equation}
+    Substituting $\omega = 0$ and $\tau_s = -43/96$ yields:
+    \begin{equation}
+        x_{\text{shock}}(m,t) \approx 3.74525 \times 10^{-4} \left(\frac{t}{\text{ns}}\right)^{\frac{149}{192}} \left[ \xi(m) V_s(y_s) + 1.28859 U_s(y_s) \right] \quad \text{cm}
+    \end{equation}
+    where $y_s = m/m_s(t)$ and $\xi(m) = y_s \xi_s \approx 1.67133 y_s$.
+
+    \item \textbf{Unshocked Cold Region} ($m > m_s(t)$):
+    Since the material is at rest and uncompressed initially, the Eulerian position coordinate matches the initial density-profile mapping:
+    \begin{equation}
+        x_{\text{un}}(m,t) = \left[ v_0 (1-\omega) m \right]^{\frac{1}{1-\omega}}
+    \end{equation}
+    For constant density $\rho_0 = 19.32 \text{ g/cm}^3$ ($\omega = 0$):
+    \begin{equation}
+        x_{\text{un}}(m,t) = \frac{m}{\rho_0} \approx 0.05176 \left( \frac{m}{\text{g/cm}^2} \right) \quad \text{cm}
+    \end{equation}
+\end{enumerate}
+
+\section{Integrated Energies}
+Integrated energies per unit area are computed piecewise across the subsonic ablation region and the shock compressed region.
+
+\subsection{Subsonic Ablation Region ($m < m_f(t)$)}
+\begin{enumerate}
+    \item \textbf{Kinetic Energy} $E_k(t)$:
+    \begin{equation}
+        E_k(t) = A^{2a_u - a} B^{2b_u - b} t^{2c_u - c} \int_0^{\xi_f} \frac{U^2(\xi)}{2} d\xi
+    \end{equation}
+    Substituting numerical values yields:
+    \begin{equation}
+        E_k(t) \approx 2.22491 \times 10^{10} \left(\frac{t}{\text{ns}}\right)^{\frac{113}{192}} \quad \text{erg/cm}^2
+    \end{equation}
+
+    \item \textbf{Internal Energy} $E_{in}(t)$:
+    \begin{equation}
+        E_{in}(t) = A^{2a_u - a} B^{2b_u - b} t^{2c_u - c} \int_0^{\xi_f} \frac{P(\xi)V(\xi)}{r} d\xi
+    \end{equation}
+    Substituting numerical values yields:
+    \begin{equation}
+        E_{in}(t) \approx 3.61070 \times 10^{10} \left(\frac{t}{\text{ns}}\right)^{\frac{113}{192}} \quad \text{erg/cm}^2
+    \end{equation}
+
+    \item \textbf{Total Energy} $E(t)$:
+    \begin{equation}
+        E(t) = A^{2a_u - a} B^{2b_u - b} t^{2c_u - c} \frac{S_0}{2c_u - c}
+    \end{equation}
+    Substituting numerical values yields:
+    \begin{equation}
+        E(t) \approx 5.83561 \times 10^{10} \left(\frac{t}{\text{ns}}\right)^{\frac{113}{192}} \quad \text{erg/cm}^2
+    \end{equation}
+\end{enumerate}
+
+\subsection{Shock Compressed Region ($m_f(t) \le m < m_s(t)$)}
+Based on the equations from the similarity solution, the integrated energies in the shock region are given by:
+\begin{enumerate}
+    \item \textbf{Internal Energy} $E_{in}(t)$:
+    \begin{equation}
+        E_{in}(t) = v_0^{\frac{1}{2-\omega}} p_0^{\frac{3-\omega}{2-\omega}} t^{\frac{3\tau - \tau\omega + 2}{2-\omega}} \int_0^{\xi_s} \frac{P(\xi)V(\xi)}{r} d\xi
+    \end{equation}
+    Substituting numerical values (with $\omega = 0$, $\tau = -43/96$) yields:
+    \begin{equation}
+        E_{in}(t) \approx 3.84521 \times 10^{10} \left(\frac{t}{\text{ns}}\right)^{\frac{21}{64}} \quad \text{erg/cm}^2
+    \end{equation}
+
+    \item \textbf{Kinetic Energy} $E_k(t)$:
+    \begin{equation}
+        E_k(t) = v_0^{\frac{1}{2-\omega}} p_0^{\frac{3-\omega}{2-\omega}} t^{\frac{3\tau - \tau\omega + 2}{2-\omega}} \int_0^{\xi_s} \frac{U^2(\xi)}{2} d\xi
+    \end{equation}
+    Substituting numerical values yields:
+    \begin{equation}
+        E_k(t) \approx 9.98032 \times 10^{8} \left(\frac{t}{\text{ns}}\right)^{\frac{21}{64}} \quad \text{erg/cm}^2
+    \end{equation}
+
+    \item \textbf{Total Energy} $E(t)$:
+    \begin{equation}
+        E(t) = E_{in}(t) + E_k(t) = v_0^{\frac{1}{2-\omega}} p_0^{\frac{3-\omega}{2-\omega}} t^{\frac{3\tau - \tau\omega + 2}{2-\omega}} \int_0^{\xi_s} \left(\frac{P(\xi)V(\xi)}{r} + \frac{U^2(\xi)}{2}\right) d\xi
+    \end{equation}
+    Substituting numerical values yields:
+    \begin{equation}
+        E(t) \approx 3.94501 \times 10^{10} \left(\frac{t}{\text{ns}}\right)^{\frac{21}{64}} \quad \text{erg/cm}^2
+    \end{equation}
+\end{enumerate}
+
+\subsection{Energy Ratio Identity}
+We verify the identity:
+\begin{equation}
+    \frac{E_k(t)}{E_{in}(t)} = \text{const}
+\end{equation}
+For the subsonic region:
+\begin{equation}
+    \frac{E_k(t)}{E_{in}(t)} \approx 0.61620
+\end{equation}
+For the shock region:
+\begin{equation}
+    \frac{E_k(t)}{E_{in}(t)} \approx 0.02596
+\end{equation}
+
+\end{document}
