@@ -1,0 +1,111 @@
+%% pofpreprint.sty -- the layout of manuscript.tex (Physics of Fluids typography, no journal branding) as a package,
+%% so that the follow-up drafts share one definition of it.  22 December 2026.
+%% Same as manuscript.tex: page geometry, STIX Two / Helvetica, headings, gray caption panel, double-ruled tables,
+%% superscript citations, AIP reference list with titles, footer, and the note macros (\notestrue / \notesfalse).
+%% Taken from the published papers (Krief & McClarren 2024) and not yet in manuscript.tex:
+%%   \onlinecite{key}      in-line "Ref. 12" instead of a superscript after "Ref."
+%%   \ref{subsec}          gives "IV B", so "Sec. IV B" instead of "Sec. B"
+%%   appendix equations    (A1), (A2), ...
+%%   first paragraphs      indented under the headings
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pofpreprint}[2026/12/22 PoF-style preprint layout]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath}
+\IfFileExists{stix2.sty}{\RequirePackage{stix2}}{\RequirePackage{mathptmx}\RequirePackage{amssymb}}
+% stix2 has no bold typewriter, extension, calligraphic or blackboard math; map the unused bold shapes to medium
+\@ifpackageloaded{stix2}{%
+  \IfFileExists{ls2stix2tt.fd}{\input{ls2stix2tt.fd}\DeclareFontShape{LS2}{stix2tt}{b}{n}{<->ssub*stix2tt/m/n}{}}{}%
+  \IfFileExists{ls2stix2ex.fd}{\input{ls2stix2ex.fd}\DeclareFontShape{LS2}{stix2ex}{b}{n}{<->ssub*stix2ex/m/n}{}}{}%
+  \IfFileExists{ls2stix2cal.fd}{\input{ls2stix2cal.fd}\DeclareFontShape{LS2}{stix2cal}{b}{n}{<->ssub*stix2cal/m/n}{}}{}%
+  \IfFileExists{ls1stix2bb.fd}{\input{ls1stix2bb.fd}%
+    \DeclareFontShape{LS1}{stix2bb}{b}{n}{<->ssub*stix2bb/m/n}{}\DeclareFontShape{LS1}{stix2bb}{b}{it}{<->ssub*stix2bb/m/it}{}}{}%
+}{}
+\RequirePackage[scaled=0.92]{helvet}
+\RequirePackage{array,multirow,graphicx,textcase,indentfirst}
+\RequirePackage{xcolor}
+\RequirePackage[letterpaper,top=0.78in,bottom=0.85in,left=0.62in,right=0.62in,columnsep=0.24in,headsep=14pt,footskip=26pt]{geometry}
+\setlength{\parindent}{1.1em}
+\setcounter{secnumdepth}{3}
+\raggedbottom
+\definecolor{pofblue}{RGB}{0,112,192}
+\definecolor{pofgray}{RGB}{233,234,235}
+
+% ---------------------------------------------------------------- notes, as in manuscript.tex
+\newif\ifnotes
+\notestrue
+\newcommand{\todo}[1]{\ifnotes\textcolor{blue}{\textbf{[TODO: #1]}}\fi}
+\newcommand{\question}[1]{\ifnotes\textcolor{cyan}{\textbf{[QUESTION: #1]}}\fi}
+
+% ---------------------------------------------------------------- headings: bold sans serif, as in PoF
+\RequirePackage{titlesec}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\renewcommand{\p@subsection}{\thesection~}
+\renewcommand{\p@subsubsection}{\thesection~\thesubsection~}
+\titleformat{\section}{\normalfont\sffamily\bfseries\small\raggedright}{\thesection.}{0.45em}{\MakeTextUppercase}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\small\raggedright}{\thesubsection.}{0.45em}{}
+\titleformat{\subsubsection}{\normalfont\sffamily\bfseries\small\raggedright}{\thesubsubsection.}{0.45em}{}
+\titlespacing{\section}{0pt}{13pt plus 3pt minus 1pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt plus 2pt minus 1pt}{5pt}
+\titlespacing{\subsubsection}{0pt}{8pt plus 2pt minus 1pt}{4pt}
+\g@addto@macro\appendix{%
+  \titleformat{\section}{\normalfont\sffamily\bfseries\small\raggedright}{APPENDIX \thesection:}{0.45em}{\MakeTextUppercase}%
+  \setcounter{equation}{0}\renewcommand{\theequation}{\thesection\arabic{equation}}\@addtoreset{equation}{section}%
+  \renewcommand{\theHequation}{\theHsection.\arabic{equation}}}
+
+% ---------------------------------------------------------------- captions: "FIG. n." / "TABLE n." in bold sans
+\RequirePackage{caption}
+\renewcommand{\figurename}{FIG.}
+\renewcommand{\tablename}{TABLE}
+\renewcommand{\thetable}{\Roman{table}}
+\DeclareCaptionLabelSeparator{pofsep}{. }
+\DeclareCaptionFormat{pofbox}{\colorbox{pofgray}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\strut#1#2#3\par}}}
+\captionsetup{font={sf,footnotesize},labelfont=bf,labelsep=pofsep,justification=justified,singlelinecheck=false,skip=5pt}
+\captionsetup[figure]{format=pofbox}
+\captionsetup[table]{position=top}
+
+% ---------------------------------------------------------------- tables: \begin{poftable}{ccc} ... \end{poftable}
+\setlength{\tabcolsep}{4pt}
+\setlength{\doublerulesep}{1.2pt}
+\setlength{\arrayrulewidth}{0.5pt}
+\newenvironment{poftable}[1]
+  {\par\centering\footnotesize\renewcommand{\arraystretch}{1.16}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1}\hline\hline\noalign{\vskip 1.5pt}}
+  {\crcr\noalign{\vskip 1.5pt}\hline\hline\end{tabular*}\par}
+
+% ---------------------------------------------------------------- floats
+\renewcommand{\topfraction}{0.92}\renewcommand{\dbltopfraction}{0.92}\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{5}
+
+% ---------------------------------------------------------------- front matter
+\newenvironment{acknowledgments}{\section*{Acknowledgments}}{}
+% \pofTitleBlock[notice]{title}{authors}{affiliations}{abstract}
+\newcommand{\pofTitleBlock}[5][]{%
+  \if\relax\detokenize{#1}\relax\vspace*{4pt}\else
+    \noindent\colorbox{pofgray}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\strut\sffamily\footnotesize #1\strut}}\par\vspace{10pt}\fi
+  {\raggedright\sffamily\bfseries\fontsize{17.5}{21.5}\selectfont #2\par}\vspace{11pt}%
+  {\raggedright\sffamily\bfseries\fontsize{9.5}{12.5}\selectfont #3\par}\vspace{9pt}%
+  {\sffamily\bfseries\footnotesize\noindent AFFILIATIONS\par}\vspace{3pt}%
+  {\raggedright\sffamily\scriptsize #4\par}\vspace{10pt}%
+  {\sffamily\bfseries\footnotesize\noindent ABSTRACT\par}\vspace{3pt}%
+  {\fontsize{9}{11.5}\selectfont\noindent #5\par}\vspace{6pt}%
+  \noindent\rule{\textwidth}{0.4pt}\vspace{12pt}}
+
+% ---------------------------------------------------------------- page style (no journal name, logo, DOI or citation line)
+\RequirePackage{fancyhdr}
+\newcommand{\pofFooter}[1]{%
+  \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\sffamily\scriptsize #1}\fancyfoot[R]{\sffamily\scriptsize\thepage}%
+  \fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\sffamily\scriptsize #1}\fancyfoot[R]{\sffamily\scriptsize\thepage}}}
+
+% ---------------------------------------------------------------- references: superscript citations, AIP list
+\RequirePackage[super,sort&compress,comma]{natbib}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0pt plus 0.5pt}
+\renewcommand{\@biblabel}[1]{\textsuperscript{#1}}
+\bibliographystyle{aipnum4-2}
+\newcommand{\onlinecite}[1]{\citenum{#1}}
+\RequirePackage[colorlinks=true,linkcolor=pofblue,citecolor=pofblue,urlcolor=pofblue,unicode=true,bookmarks=true]{hyperref}
+\endinput

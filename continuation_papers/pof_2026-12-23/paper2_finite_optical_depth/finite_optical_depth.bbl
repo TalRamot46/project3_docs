@@ -1,0 +1,325 @@
+%aipnum4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (-1) disabled
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{29}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Pakula}\ and\ \citenamefont
+  {Sigel}(1985)}]{pakula1985self}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Pakula}}\ and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Sigel}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Fluids}\
+  }\textbf {\bibinfo {volume} {28}},\ \bibinfo {pages} {232} (\bibinfo {year}
+  {1985})},\ \bibinfo {note} {erratum: {Phys. Fluids} \textbf{29}, 1340
+  (1986)}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hammer}\ and\ \citenamefont
+  {Rosen}(2003)}]{hammer2003consistent}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~H.}\ \bibnamefont
+  {Hammer}}\ and\ \bibinfo {author} {\bibfnamefont {M.~D.}\ \bibnamefont
+  {Rosen}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Plasmas}\ }\textbf {\bibinfo {volume} {10}},\ \bibinfo {pages} {1829}
+  (\bibinfo {year} {2003})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Garnier}\ \emph {et~al.}(2006)\citenamefont
+  {Garnier}, \citenamefont {Malini{\'e}}, \citenamefont {Saillard},\ and\
+  \citenamefont {Cherfils-Cl{\'e}rouin}}]{garnier2006self}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Garnier}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Malini{\'e}}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Saillard}},\ and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Cherfils-Cl{\'e}rouin}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Plasmas}\ }\textbf {\bibinfo {volume} {13}},\ \bibinfo
+  {pages} {092703} (\bibinfo {year} {2006})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Saillard}, \citenamefont {Arnault},\ and\
+  \citenamefont {Silvert}(2010)}]{saillard2010principles}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Saillard}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Arnault}},\
+  and\ \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Silvert}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Plasmas}\
+  }\textbf {\bibinfo {volume} {17}},\ \bibinfo {pages} {123302} (\bibinfo
+  {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Shussman}\ and\ \citenamefont
+  {Heizler}(2015)}]{shussman2015full}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Shussman}}\ and\ \bibinfo {author} {\bibfnamefont {S.~I.}\ \bibnamefont
+  {Heizler}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Plasmas}\ }\textbf {\bibinfo {volume} {22}},\ \bibinfo {pages} {082109}
+  (\bibinfo {year} {2015})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Heizler}, \citenamefont {Shussman},\ and\
+  \citenamefont {Malka}(2016)}]{heizler2016self}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~I.}\ \bibnamefont
+  {Heizler}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Shussman}},\
+  and\ \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Malka}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {J. Comput. Theor.
+  Transp.}\ }\textbf {\bibinfo {volume} {45}},\ \bibinfo {pages} {256}
+  (\bibinfo {year} {2016})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ramot}\ \emph {et~al.}(2026)\citenamefont {Ramot},
+  \citenamefont {Kochavi}, \citenamefont {Balakirsky}, \citenamefont {Heizler},
+  \citenamefont {Steinberg}, \citenamefont {McClarren},\ and\ \citenamefont
+  {Krief}}]{ramot2026generalized}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Ramot}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Kochavi}},
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Balakirsky}}, \bibinfo
+  {author} {\bibfnamefont {S.~I.}\ \bibnamefont {Heizler}}, \bibinfo {author}
+  {\bibfnamefont {E.}~\bibnamefont {Steinberg}}, \bibinfo {author}
+  {\bibfnamefont {R.~G.}\ \bibnamefont {McClarren}},\ and\ \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Krief}},\ }\href@noop {} {\enquote
+  {\bibinfo {title} {Generalized self-similar solutions to the subsonic
+  {M}arshak wave problem},}\ } (\bibinfo {year} {2026}),\ \bibinfo {note} {in
+  preparation}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lindl}\ \emph {et~al.}(2004)\citenamefont {Lindl},
+  \citenamefont {Amendt}, \citenamefont {Berger}, \citenamefont {Glendinning},
+  \citenamefont {Glenzer}, \citenamefont {Haan}, \citenamefont {Kauffman},
+  \citenamefont {Landen},\ and\ \citenamefont {Suter}}]{lindl2004physics}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~D.}\ \bibnamefont
+  {Lindl}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Amendt}},
+  \bibinfo {author} {\bibfnamefont {R.~L.}\ \bibnamefont {Berger}}, \bibinfo
+  {author} {\bibfnamefont {S.~G.}\ \bibnamefont {Glendinning}}, \bibinfo
+  {author} {\bibfnamefont {S.~H.}\ \bibnamefont {Glenzer}}, \bibinfo {author}
+  {\bibfnamefont {S.~W.}\ \bibnamefont {Haan}}, \bibinfo {author}
+  {\bibfnamefont {R.~L.}\ \bibnamefont {Kauffman}}, \bibinfo {author}
+  {\bibfnamefont {O.~L.}\ \bibnamefont {Landen}},\ and\ \bibinfo {author}
+  {\bibfnamefont {L.~J.}\ \bibnamefont {Suter}},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Plasmas}\ }\textbf {\bibinfo {volume}
+  {11}},\ \bibinfo {pages} {339} (\bibinfo {year} {2004})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Rosen}(2005)}]{rosen2005fundamentals}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~D.}\ \bibnamefont
+  {Rosen}},\ }\href@noop {} {\enquote {\bibinfo {title} {Fundamentals of {ICF}
+  hohlraums},}\ }\bibinfo {type} {Tech. Rep.}\ \bibinfo {number}
+  {UCRL-PROC-215898}\ (\bibinfo  {institution} {Lawrence Livermore National
+  Laboratory},\ \bibinfo {year} {2005})\ \bibinfo {note} {{L}ectures at the
+  Scottish Universities Summer School in Physics (2005); also in
+  \emph{Laser-Plasma Interactions}, edited by D. A. Jaroszynski, R. Bingham,
+  and R. A. Cairns (CRC Press, Boca Raton, 2009), pp. 325--353}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Heizler}, \citenamefont {Shussman},\ and\
+  \citenamefont {Fraenkel}(2021)}]{heizler2021radiation}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~I.}\ \bibnamefont
+  {Heizler}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Shussman}},\
+  and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Fraenkel}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Plasmas}\
+  }\textbf {\bibinfo {volume} {28}},\ \bibinfo {pages} {032105} (\bibinfo
+  {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ramot}, \citenamefont {Heizler},\ and\ \citenamefont
+  {Krief}(2026)}]{ramot2026beyond}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Ramot}}, \bibinfo {author} {\bibfnamefont {S.~I.}\ \bibnamefont {Heizler}},\
+  and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Krief}},\
+  }\href@noop {} {\enquote {\bibinfo {title} {Beyond patching: coupled and
+  first-order self-similar solutions of the subsonic {M}arshak wave},}\ }
+  (\bibinfo {year} {2026}),\ \bibinfo {note} {in preparation}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Ferguson}, \citenamefont {Morel},\ and\ \citenamefont
+  {Lowrie}(2017{\natexlab{a}})}]{ferguson2017equilibrium}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont
+  {Ferguson}}, \bibinfo {author} {\bibfnamefont {J.~E.}\ \bibnamefont
+  {Morel}},\ and\ \bibinfo {author} {\bibfnamefont {R.~B.}\ \bibnamefont
+  {Lowrie}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {J.
+  Quant. Spectrosc. Radiat. Transfer}\ } (\bibinfo {year}
+  {2017}{\natexlab{a}})},\ \bibinfo {note} {arXiv:1702.07300}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Krokhin}(1965)}]{krokhin1965self}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {O.~N.}\ \bibnamefont
+  {Krokhin}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Z.
+  Angew. Math. Phys.}\ }\textbf {\bibinfo {volume} {16}},\ \bibinfo {pages}
+  {123} (\bibinfo {year} {1965})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Caruso}, \citenamefont {Bertotti},\ and\
+  \citenamefont {Giupponi}(1966)}]{caruso1966ionization}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Caruso}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Bertotti}},\
+  and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Giupponi}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Nuovo Cimento B}\
+  }\textbf {\bibinfo {volume} {45}},\ \bibinfo {pages} {176} (\bibinfo {year}
+  {1966})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Caruso}\ and\ \citenamefont
+  {Gratton}(1968)}]{caruso1968some}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Caruso}}\ and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Gratton}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Plasma Phys.}\ }\textbf {\bibinfo {volume} {10}},\ \bibinfo {pages} {867}
+  (\bibinfo {year} {1968})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Mora}(1982)}]{mora1982theoretical}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Mora}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Fluids}\ }\textbf {\bibinfo {volume} {25}},\ \bibinfo {pages} {1051}
+  (\bibinfo {year} {1982})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hatchett}(1991)}]{hatchett1991ablation}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~P.}\ \bibnamefont
+  {Hatchett}},\ }\href@noop {} {\enquote {\bibinfo {title} {Ablation gas
+  dynamics of low-{Z} materials illuminated by soft x-rays},}\ }\bibinfo {type}
+  {Tech. Rep.}\ \bibinfo {number} {UCRL-JC-108348}\ (\bibinfo  {institution}
+  {Lawrence Livermore National Laboratory},\ \bibinfo {year}
+  {1991})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Krief}\ and\ \citenamefont
+  {McClarren}(2024)}]{krief2024self}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Krief}}\ and\ \bibinfo {author} {\bibfnamefont {R.~G.}\ \bibnamefont
+  {McClarren}},\ }\href {https://doi.org/10.1063/5.0186666} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Fluids}\ }\textbf {\bibinfo {volume}
+  {36}},\ \bibinfo {pages} {017108} (\bibinfo {year} {2024})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Derei}\ \emph {et~al.}(2024)\citenamefont {Derei},
+  \citenamefont {Balberg}, \citenamefont {Heizler}, \citenamefont {Steinberg},
+  \citenamefont {McClarren},\ and\ \citenamefont {Krief}}]{derei2024non}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Derei}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Balberg}},
+  \bibinfo {author} {\bibfnamefont {S.~I.}\ \bibnamefont {Heizler}}, \bibinfo
+  {author} {\bibfnamefont {E.}~\bibnamefont {Steinberg}}, \bibinfo {author}
+  {\bibfnamefont {R.~G.}\ \bibnamefont {McClarren}},\ and\ \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Krief}},\ }\href
+  {https://doi.org/10.1063/5.0244247} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Fluids}\ }\textbf {\bibinfo {volume} {36}},\ \bibinfo
+  {pages} {127149} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zhu}\ \emph {et~al.}(2026)\citenamefont {Zhu},
+  \citenamefont {Yuan}, \citenamefont {Zhao}, \citenamefont {He},\ and\
+  \citenamefont {Qiao}}]{zhu2026subsonic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.}~\bibnamefont
+  {Zhu}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Yuan}}, \bibinfo
+  {author} {\bibfnamefont {Z.}~\bibnamefont {Zhao}}, \bibinfo {author}
+  {\bibfnamefont {X.}~\bibnamefont {He}},\ and\ \bibinfo {author}
+  {\bibfnamefont {B.}~\bibnamefont {Qiao}},\ }\href
+  {https://doi.org/10.1103/qbcd-hg9s} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. Res.}\ }\textbf {\bibinfo {volume} {8}},\ \bibinfo
+  {pages} {013017} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Coggeshall}\ and\ \citenamefont
+  {Axford}(1986)}]{coggeshall1986lie}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~V.}\ \bibnamefont
+  {Coggeshall}}\ and\ \bibinfo {author} {\bibfnamefont {R.~A.}\ \bibnamefont
+  {Axford}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {The
+  Physics of fluids}\ }\textbf {\bibinfo {volume} {29}},\ \bibinfo {pages}
+  {2398} (\bibinfo {year} {1986})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Robert}(2021)}]{robert2021determination}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Robert}},\ }\href {https://doi.org/10.1063/5.0062256} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Fluids}\ }\textbf {\bibinfo {volume} {33}},\
+  \bibinfo {pages} {106106} (\bibinfo {year} {2021})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Falize}, \citenamefont {Michaut},\ and\ \citenamefont
+  {Bouquet}(2011)}]{falize2011similarity}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Falize}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Michaut}},\
+  and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Bouquet}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {The Astrophysical
+  Journal}\ }\textbf {\bibinfo {volume} {730}},\ \bibinfo {pages} {96}
+  (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ferguson}, \citenamefont {Morel},\ and\ \citenamefont
+  {Lowrie}(2017{\natexlab{b}})}]{ferguson2017nonrelativistic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont
+  {Ferguson}}, \bibinfo {author} {\bibfnamefont {J.~E.}\ \bibnamefont
+  {Morel}},\ and\ \bibinfo {author} {\bibfnamefont {R.~B.}\ \bibnamefont
+  {Lowrie}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {High
+  Energy Density Phys.}\ } (\bibinfo {year} {2017}{\natexlab{b}})},\ \bibinfo
+  {note} {arXiv:1612.06346}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lowrie}\ and\ \citenamefont
+  {Edwards}(2008)}]{lowrie2008radiative}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~B.}\ \bibnamefont
+  {Lowrie}}\ and\ \bibinfo {author} {\bibfnamefont {J.~D.}\ \bibnamefont
+  {Edwards}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Shock
+  waves}\ }\textbf {\bibinfo {volume} {18}},\ \bibinfo {pages} {129} (\bibinfo
+  {year} {2008})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cohen}, \citenamefont {Malamud},\ and\ \citenamefont
+  {Heizler}(2020)}]{cohen2020key}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~P.}\ \bibnamefont
+  {Cohen}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Malamud}},\
+  and\ \bibinfo {author} {\bibfnamefont {S.~I.}\ \bibnamefont {Heizler}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Res.}\
+  }\textbf {\bibinfo {volume} {2}},\ \bibinfo {pages} {023007} (\bibinfo {year}
+  {2020})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Sparrow}, \citenamefont {Quack},\ and\ \citenamefont
+  {Boerner}(1970)}]{sparrow1970local}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.~M.}\ \bibnamefont
+  {Sparrow}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Quack}},\
+  and\ \bibinfo {author} {\bibfnamefont {C.~J.}\ \bibnamefont {Boerner}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {AIAA J.}\ }\textbf
+  {\bibinfo {volume} {8}},\ \bibinfo {pages} {1936} (\bibinfo {year}
+  {1970})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Sparrow}\ and\ \citenamefont
+  {Yu}(1971)}]{sparrow1971local}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.~M.}\ \bibnamefont
+  {Sparrow}}\ and\ \bibinfo {author} {\bibfnamefont {H.~S.}\ \bibnamefont
+  {Yu}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {J. Heat
+  Transfer}\ }\textbf {\bibinfo {volume} {93}},\ \bibinfo {pages} {328}
+  (\bibinfo {year} {1971})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Piriz}, \citenamefont {Sun},\ and\ \citenamefont
+  {Tahir}(2016)}]{piriz2016hydrodynamic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~R.}\ \bibnamefont
+  {Piriz}}, \bibinfo {author} {\bibfnamefont {Y.~B.}\ \bibnamefont {Sun}},\
+  and\ \bibinfo {author} {\bibfnamefont {N.~A.}\ \bibnamefont {Tahir}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Plasmas}\
+  }\textbf {\bibinfo {volume} {23}} (\bibinfo {year} {2016})}\BibitemShut
+  {NoStop}%
+\end{thebibliography}%

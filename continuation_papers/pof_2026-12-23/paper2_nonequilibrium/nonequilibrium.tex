@@ -1,0 +1,275 @@
+%% Follow-up paper 2, non-equilibrium subsonic Marshak waves.  Layout: pofpreprint.sty (same as the main paper).
+%% Build: pdflatex, bibtex, pdflatex, pdflatex.
+%% Before submission, the authors decide: author list, acknowledgments, CRediT roles, statement on the use of AI tools (AIP policy).
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage{pofpreprint}
+\graphicspath{{figs/}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cm}{\bar c_m}\newcommand{\cv}{\bar c_v}\newcommand{\cu}{\bar c_u}\newcommand{\cp}{\bar c_p}
+\newcommand{\eL}{\eta_{\Lambda}}
+\pofFooter{Preprint \textbar\ Non-equilibrium subsonic Marshak waves \textbar\ 23 December 2026}
+\hypersetup{pdftitle={Non-equilibrium subsonic Marshak waves: an exact two-temperature self-similar solution and its approach to equilibrium},pdfauthor={T. Ramot, S. I. Heizler, M. Krief}}
+\makeatletter\@namedef{b@aip42Control}{}\makeatother
+\begin{document}
+\twocolumn[\begin{@twocolumnfalse}
+\pofTitleBlock{Non-equilibrium subsonic Marshak waves: an exact two-temperature self-similar solution and its approach to equilibrium}{Tal Ramot\textsuperscript{1}, Shay I. Heizler\textsuperscript{1}, and Menahem Krief\textsuperscript{1}\textsuperscript{,a)}}{\textsuperscript{1}Racah Institute of Physics, The Hebrew University, 9190401 Jerusalem, Israel\\[2pt]\textsuperscript{a)}Author to whom correspondence should be addressed: \href{mailto:menahem.krief@mail.huji.ac.il}{\textcolor{pofblue}{menahem.krief@mail.huji.ac.il}}}{%
+Self-similar solutions of the subsonic Marshak wave assume that matter and radiation have the same temperature. In the ablated plasma this fails at early times and near the surface. We study the gray two-temperature problem with separate Planck and Rosseland opacities. We show that the ablated region is exactly self-similar when the matter-radiation relaxation time is proportional to the time, which fixes the density exponent of the Planck opacity. If the initial density also follows the critical power law for which the ablated and the shocked masses grow together, the complete flow is self-similar, including the heat front and the shock. We construct this solution for gold at a constant surface temperature. Two-temperature radiation-hydrodynamics simulations reproduce the matter temperature, the radiation temperature and the pressure to an rms of $0.06\%$, the heat front to $0.02\%$ and the shock mass to $0.1\%$. The solutions form a family in one coupling constant $L$, and approach the equilibrium solution as $L^{-0.55}$ and not as $L^{-1}$. We derive this exponent from the decoupling of the low-density corona, and confirm it for other drives, opacities and materials. For opacities that do not allow similarity, we give the temperature gap in the interior and across the heat front, and a rule that decides how the shock forgets the early departure from equilibrium. In gold at a constant surface temperature the shock keeps a memory of this stage, and its deficit decays as $t^{-0.55}$, more slowly than the departure from equilibrium itself, $t^{-0.82}$.}
+\end{@twocolumnfalse}]
+
+\section{Introduction\label{sec:intro}}
+In a subsonic Marshak wave, a radiative heat wave ablates an opaque material, and the ablation pressure drives a shock wave into the cold material ahead\cite{pakula1985self,hammer2003consistent,saillard2010principles}. Such waves form in the high-$Z$ walls of hohlraums\cite{lindl2004physics,rosen2005fundamentals}. Their self-similar solutions\cite{shussman2015full,heizler2016self,ramot2026generalized} assume that matter and radiation are in local equilibrium at one temperature. The ablated plasma, however, expands to low densities, where its absorption is weak. Early in the pulse, and near the surface at all times, the matter is colder than the radiation. In the uniform gold benchmark of Ref.~\onlinecite{ramot2026generalized}, for example, this departure from equilibrium delays the shock by $2\%$ at 2~ns. The error does not disappear when the plasma reaches equilibrium, because the shocked matter keeps the entropy that it received earlier.
+
+Non-equilibrium Marshak waves have self-similar solutions in the supersonic regime, in which the matter does not move. The linear problem was solved by Pomraning\cite{pomraning1979non} and by Su and Olson\cite{su1997analytical}, and nonlinear self-similar solutions were found by Krief and McClarren\cite{krief2024self} and extended to non-homogeneous media by Derei \emph{et al.}\cite{derei2024non}. In the nonlinear problem, similarity requires a relation between the exponents of the material and of the drive. In the subsonic regime, Zhu \emph{et al.}\cite{zhu2026subsonic} recently derived a model of steady ablation out of equilibrium, in which the Planck opacity controls the absorption and the Rosseland opacity the transport. They noted that a time-dependent self-similar solution would impose constraints on the exponents that are not satisfied in general.
+
+In this work we identify these constraints and use them. The ablated region is self-similar when the ratio of the time to the relaxation time is constant. This fixes one exponent of the Planck opacity, for any drive and any Rosseland opacity. In a companion paper\cite{ramot2026beyond} we showed that, in equilibrium, the ablated region, the heat front and the shock are described by a single similarity solution if the initial density follows a critical power law. The two conditions are independent of each other. When both hold, the complete two-temperature flow is self-similar, from the surface to the shock, and it is obtained from ordinary differential equations without any approximation at the heat front. To our knowledge, this is the first such solution for two-temperature radiation hydrodynamics with ablation and a shock. It is a demanding test for codes, since it exercises the absorption, the transport, the hydrodynamics and the shock at the same time.
+
+The exact solution also shows how the plasma approaches equilibrium. The approach is slower than expected, since it is controlled by the outer layer, or corona, which decouples from the radiation however strong the coupling is. For general opacities the problem is not self-similar, but the departure from equilibrium is a power of time, and the methods of Ref.~\onlinecite{ramot2026beyond} apply. They give the conditions under which the shock forgets the early non-equilibrium stage.
+
+Section~\ref{sec:model} defines the model. Section~\ref{sec:similarity} derives the conditions for similarity, and Sec.~\ref{sec:solution} constructs the solution. Section~\ref{sec:results} presents the family of solutions, derives its approach to equilibrium and compares it with simulations. Section~\ref{sec:general} treats general opacities. Section~\ref{sec:zhu} discusses the relation to steady ablation, and Sec.~\ref{sec:conclusion} summarizes the results.
+
+\section{Two-temperature model\label{sec:model}}
+In the Lagrangian mass coordinate $m$, the ablated region obeys
+\begin{align}
+\partial_tv&=\partial_mu,\qquad \partial_tu=-\partial_mp,\label{eq:hydro}\\
+\partial_te+p\,\partial_tv&=c\kappa_P\left(E-aT_m^4\right)=-\partial_ms,\label{eq:matter}\\
+s&=-\frac{c}{3\kappa_R}\,\partial_mE,\label{eq:flux}
+\end{align}
+where $E=aT_r^4$ is the energy density of the radiation, $T_r$ and $T_m$ are the radiation and matter temperatures, $s$ is the radiative flux, and $\kappa_P$ and $\kappa_R$ are the Planck and Rosseland mass opacities. As in the equilibrium solution\cite{ramot2026generalized}, the energy and the pressure of the radiation are neglected relative to those of the matter. When $E=aT_m^4$ the equilibrium model is recovered. The material is described by
+\begin{align}
+e&=fT_m^{\beta}v^{\mu},\qquad p=\frac{re}{v},\nonumber\\
+\frac{1}{\kappa_R}&=gT_m^{\alpha}v^{\lambda},\qquad \frac{1}{\kappa_P}=g_PT_m^{\alpha_P}v^{\lambda_P},\label{eq:material}
+\end{align}
+with $r=\gamma-1$ and $\gamma$ the adiabatic index. The radiation temperature is imposed at the surface, $T_r(0,t)=T_s(t)=T_0t^{\tau}$, and the surface pressure vanishes. The initial density is $\rho_0x^{-\omega}$.
+
+The departure from equilibrium is measured by the ratio of the time to the time in which the matter is heated to the radiation temperature,
+\begin{equation}
+\Lambda_{\rm loc}=\frac{4c\kappa_PaT_m^4\,t}{\beta e}.\label{eq:Lambda}
+\end{equation}
+In the equilibrium solution\cite{ramot2026generalized} the ablated mass, the specific volume, the velocity and the pressure vary as $t^{\cm}$, $t^{\cv}$, $t^{\cu}$ and $t^{\cp}$, and $\Lambda_{\rm loc}$ at a fixed fraction of the ablated mass varies as $t^{\eL}$, with
+\begin{align}
+\eL&=1+\tau\left(4-\alpha_P-\beta\right)-\cv\left(\lambda_P+\mu\right),\nonumber\\
+\cv&=\frac{1-\tau(4+\alpha-2\beta)}{2+\lambda-2\mu}.\label{eq:etaL}
+\end{align}
+For gold ($\alpha=3/2$, $\beta=8/5$, $\lambda=1/5$, $\mu=7/50$, $r=1/4$) with equal Planck and Rosseland exponents and a constant surface temperature, $\eL=79/96$. The median of $\Lambda_{\rm loc}$ over the ablated mass is then $15$, $100$ and $670$ at $0.1$, $1$ and $10$~ns.
+
+\section{Conditions for self-similarity\label{sec:similarity}}
+\subsection{Ablated region\label{subsec:cond}}
+We use the similarity variables of the equilibrium solution\cite{ramot2026generalized}, $\xi\propto m\,t^{-\cm}$ and the profiles $\tilde v$, $\tilde u$, $\tilde p$ and $\tilde s$. The matter temperature is $T_m=T_s\Theta$, with $\Theta=(\tilde p\tilde v^{\,k})^{1/\beta}$ and $k=1-\mu$, and we add the profile of the radiation energy, $W=E/(aT_s^4)$. The flux and the energy exchange become
+\begin{align}
+\tilde s&=-\frac{\beta}{4}\,\tilde v^{\lambda}\,\Theta^{\alpha}\,W',\nonumber\\
+\tilde Q&=L\,\Theta^{-\alpha_P}\,\tilde v^{-\lambda_P}\left(W-\Theta^4\right),\label{eq:Q}
+\end{align}
+where a prime denotes $\dd/\dd\xi$. The coupling constant is
+\begin{equation}
+L=\frac{caT_s^4\,\kappa_P^*\,t}{p^*v^*},\qquad \kappa_P^*=\frac{1}{g_PT_s^{\alpha_P}v^{*\lambda_P}},\label{eq:L}
+\end{equation}
+where $p^*(t)$ and $v^*(t)$ are the similarity scales of the pressure and of the specific volume. The time appears only in $L\propto t^{\eL}$. The ablated region is therefore self-similar if and only if $\eL=0$, or
+\begin{equation}
+\lambda_P=\frac{1+\tau\left(4-\alpha_P-\beta\right)}{\cv}-\mu.\label{eq:lambdaP}
+\end{equation}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_condition}
+\caption{Density exponent of the Planck opacity for which the two-temperature ablated region of gold is self-similar, Eq.~\eqref{eq:lambdaP}, for two values of its temperature exponent. The curves start at $\tau=-0.176$, below which the energy of the ablated region decreases in time.}
+\label{fig:condition}
+\end{figure}
+
+Figure~\ref{fig:condition} shows this exponent for gold. At a constant surface temperature, Eq.~\eqref{eq:lambdaP} reduces to $\lambda_P=2+\lambda-3\mu=89/50$, whatever the temperature dependence of the Planck opacity. The required exponent is larger than those of real materials. Absorption by two-body processes gives $\kappa_P\propto\rho$ at a fixed ionization, and this value is approached only for a decaying drive, $\tau\simeq-0.18$, at the limit at which the energy of the ablated region stops growing. With equal Planck and Rosseland exponents, Eq.~\eqref{eq:lambdaP} would require $\tau=-158/251$, for which the ablated mass decreases in time. We therefore regard the self-similar problem as a benchmark with a prescribed opacity, and return to physical opacities in Sec.~\ref{sec:general}. In what follows we use $\tau=0$, $\alpha_P=3/2$ and $\lambda_P=89/50$ for gold.
+
+\subsection{Complete flow\label{subsec:complete}}
+Condition~\eqref{eq:lambdaP} does not involve the initial density. The shocked region, which is adiabatic, is self-similar with the same variable as the ablated one if the density exponent takes the critical value\cite{ramot2026beyond}
+\begin{equation}
+\omega^*(\tau)=\frac{2\left[1-\tau(4+\alpha-2\beta)\right]}{4+2\lambda-3\mu+\tau\left[\beta(2+\lambda)-\mu(4+\alpha)\right]},\label{eq:omegastar}
+\end{equation}
+which is $100/199$ for gold at $\tau=0$. The ratio $\epsilon=m_f/m_s$ of the ablated to the shocked mass is then constant, and it is set by $\rho_0$. When Eqs.~\eqref{eq:lambdaP} and~\eqref{eq:omegastar} both hold, all the conditions at the heat front scale with the same powers of time as the fields, and the complete flow depends on $m\,t^{-\cm}$ alone. The solution has two parameters, the coupling constant $L$ and the mass ratio $\epsilon$.
+
+\section{Construction of the solution\label{sec:solution}}
+\subsection{Similarity equations\label{subsec:ode}}
+With $D_{\bar c}f\equiv\bar cf-\cm\xi f'$, Eqs.~\eqref{eq:hydro}--\eqref{eq:flux} become
+\begin{align}
+&D_{\cv}\tilde v=\tilde u',\qquad D_{\cu}\tilde u=-\tilde p',\qquad \tilde s'=-\tilde Q,\nonumber\\
+&\tfrac1rD_{\cv+\cp}(\tilde p\tilde v)+\tilde p\,D_{\cv}\tilde v=\tilde Q,\label{eq:ss}
+\end{align}
+together with Eq.~\eqref{eq:Q}. Elimination of $\tilde u'$ and $\tilde p'$ gives a system of five first-order equations, in which
+\begin{align}
+\tilde v'&=\frac{\mathcal N}{\mathcal D},\qquad \mathcal D=-\frac{\cm\xi}{r}\left(\gamma\tilde p-\cm^{\,2}\xi^2\tilde v\right),\nonumber\\
+\mathcal N&=\tilde Q-\cv\tilde p\tilde v-\frac{\cv+\cp}{r}\,\tilde p\tilde v\nonumber\\
+&\quad-\frac{\cm\xi\tilde v}{r}\left(\cu\tilde u-\cm\cv\xi\tilde v\right).\label{eq:ode}
+\end{align}
+The system is singular where $\gamma\tilde p=\cm^{\,2}\xi^2\tilde v$, that is, where the flow through the Lagrangian coordinate is sonic with respect to the adiabatic sound speed. In the equilibrium equations the factor is $k$ instead of $\gamma$, close to the isothermal value\cite{ramot2026generalized}. The difference is physical. In the low-density plasma near the surface the exchange term is small, and the plasma expands adiabatically, whereas in equilibrium the radiation keeps it at a uniform temperature.
+
+\subsection{Heat front\label{subsec:front}}
+The front advances through the shocked matter at the mass rate $j=\dot m_f=\cm m_f/t$, and its structure is steady\cite{ramot2026beyond}. Let $V_+$, $p_+$ and $T_+$ be the state of the matter ahead of it. Inside the front $p+j^2v=p_++j^2V_+$, and the flux is
+\begin{equation}
+s=jh,\quad h=\left(1+\tfrac1r\right)\left(pv-p_+V_+\right)+\tfrac12j^2\left(v^2-V_+^2\right),\label{eq:h}
+\end{equation}
+the enthalpy and the kinetic energy gained by the matter per unit mass. The exchange term is the source of this energy, $c\kappa_P(E-aT_m^4)=-j\,\partial_mh$. Dividing $\partial_mE=-3\kappa_Rs/c$ by $\partial_mh$ eliminates the mass coordinate,
+\begin{equation}
+\frac{\dd E}{\dd h}=\frac{B\,h}{E-aT_m^4},\qquad B=\frac{3j^2}{c^2}\,\frac{\kappa_R}{\kappa_P},\label{eq:precursor}
+\end{equation}
+where $T_m$ is a function of $h$ through the equation of state. Equation~\eqref{eq:precursor} describes a radiative precursor. The radiation penetrates the cold matter ahead of the main temperature rise and heats it, and $T_r>T_m$ throughout. The solution starts at $h=0$ from equilibrium, $E=aT_+^4$, and leaves this point along its unstable direction. If the incoming matter is assumed to be infinitely dense and cold, $V_+=0$, then for $\alpha_P=\alpha$ the radiation follows $W\propto\tilde v^{\,1+(\lambda_P-\lambda)/2}$ near the foot, and dominates over $\Theta^4\propto\tilde v^{\,4k/\beta}$.
+
+\subsection{Shooting\label{subsec:shooting}}
+For the complete flow, the shocked slab is integrated from the strong-shock state at $m_s$ to $m_f$ with the entropy of each element fixed by the shock\cite{ramot2026beyond}. This gives $V_+$, $p_+$ and the velocity $u_+$ at the foot of the front, from which Eqs.~\eqref{eq:Q} and~\eqref{eq:ss} are integrated to the surface. For given $L$ and $\rho_0$ there are two unknowns, the front coordinate $\xi_f$ and $m_s$, and two conditions, $W(0)=1$ and $\tilde p(0)=0$. As in the equilibrium problem, the second is a separatrix condition. If $m_s$ is too small the trajectory runs into the sonic point, and if it is too large the pressure at the surface is positive. We bisect $m_s$ at a fixed $\xi_f$ to double precision, and iterate $\xi_f$ by a secant method. If only the ablated region is required, the front is at rest with $V_+=0$, and the unknowns are $\xi_f$ and the ablation pressure $\tilde p_f$. This solution can be patched to a piston-driven shock for any initial density, as in the equilibrium case\cite{shussman2015full,ramot2026generalized}.
+
+The equations are stiff behind the front, where the gap relaxes over a short distance. We use a fourth-order Rosenbrock method in the variable $\ln\xi$ with a relative tolerance of $10^{-8}$ and impose the surface conditions at $\xi=10^{-6}\xi_f$. The start is at $V_+(1+10^{-5})$ for the complete flow, and at $\tilde v=10^{-9}$ for the ablated region alone. For the latter we also used an independent implicit Runge-Kutta code, and the two agree to $5\times10^{-6}$ in $\xi_f$ and $\tilde p_f$.
+
+\section{Results\label{sec:results}}
+\subsection{The family of ablation waves\label{subsec:family}}
+Table~\ref{tab:family} and Fig.~\ref{fig:family}(a) describe the ablated region of gold at $\tau=0$ for $V_+=0$. For $L=100$ most of the plasma is out of equilibrium. The median of $\Lambda_{\rm loc}$ is $1.8$, the matter temperature peaks at $0.72T_s$, the ablation pressure is $19\%$ below its equilibrium value, and the ablated mass is smaller by $7.5\%$. In a uniform target the shock mass varies as $\tilde p_f^{\,1/2}$ and is smaller by $10\%$. As $L$ increases, the interior approaches equilibrium. The plasma near the surface does not, for any $L$. Its density, and with it the absorption, falls toward the surface, so that there is always a layer in which the matter has decoupled from the radiation. In this corona the radiation temperature stays close to $T_s$, while the matter cools by its expansion.
+
+\begin{table}[t]
+\caption{The ablated region of gold for $\kappa_P\propto\rho^{89/50}T^{-3/2}$ and a constant surface temperature. $\Lambda_{50}$ is the median of $\Lambda_{\rm loc}$ over the ablated mass, $y_c$ the mass fraction of the corona ($\Lambda_{\rm loc}<1$), $\Theta_{\max}$ the peak matter temperature, and the superscript eq denotes the equilibrium solution, $\xi_f^{\rm eq}=0.42781$ and $\tilde p_f^{\,\rm eq}=0.38720$.}
+\label{tab:family}
+\begin{poftable}{lccccccc}
+$L$ & $\Lambda_{50}$ & $y_c$ & $\Theta_{\max}$ & $\xi_f$ & $\tilde p_f$ & $\dfrac{\xi_f}{\xi_f^{\rm eq}}$ & $\dfrac{\tilde p_f}{\tilde p_f^{\,\rm eq}}$\\
+\hline\noalign{\vskip 1.5pt}
+$10$ & 0.21 & 0.80 & 0.504 & 0.38878 & 0.23044 & 0.9088 & 0.5951\\
+$10^2$ & 1.8 & 0.39 & 0.720 & 0.39556 & 0.31177 & 0.9246 & 0.8052\\
+$10^3$ & 20 & 0.13 & 0.873 & 0.41204 & 0.36192 & 0.9631 & 0.9347\\
+$10^4$ & 224 & 0.042 & 0.947 & 0.42258 & 0.38004 & 0.9878 & 0.9815\\
+$10^5$ & $2.3\times10^3$ & 0.013 & 0.979 & 0.42633 & 0.38529 & 0.9965 & 0.9951\\
+$10^6$ & $2.3\times10^4$ & 0.0043 & 0.991 & 0.42741 & 0.38669 & 0.9990 & 0.9987\\
+\end{poftable}
+\end{table}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig_family}
+\caption{(a) Matter (solid) and radiation (dashed) temperature in the ablated region of gold for three values of the coupling constant. (b) Departure of the front coordinate and of the ablation pressure from equilibrium. Solid lines have the slope of Eq.~\eqref{eq:exponent}; the dotted line shows the slope $-1$ of a regular expansion. (c) Exponent of the approach to equilibrium, from the solutions between $L=3\times10^4$ and $3\times10^5$, against Eq.~\eqref{eq:exponent}. Filled symbols: $\tilde p_f$. Open symbols: $\xi_f$.}
+\label{fig:family}
+\end{figure*}
+
+\subsection{Approach to equilibrium\label{subsec:approach}}
+In the interior, the difference between the two temperatures is proportional to $1/L$, and one might expect the solution to approach equilibrium at the same rate. Figure~\ref{fig:family}(b) shows that the approach is slower. For $L\geq10^4$, $1-\xi_f/\xi_f^{\rm eq}$ and $1-\tilde p_f/\tilde p_f^{\,\rm eq}$ decrease as $L^{-0.56}$ and $L^{-0.57}$.
+
+The exponent is set by the corona, and can be derived from the equilibrium solution. Near the surface the equilibrium plasma is isothermal, $\Theta=1$ and $\tilde p=\tilde v^{-k}$, so that by Eq.~\eqref{eq:Lambda} $\Lambda_{\rm loc}\propto L\,\tilde v^{-(\lambda_P+\mu)}$. The plasma decouples where $\Lambda_{\rm loc}\sim1$, at the specific volume
+\begin{equation}
+\tilde v_c\propto L^{1/(\lambda_P+\mu)}.\label{eq:vc}
+\end{equation}
+The mass outside this point follows from the momentum equation, which gives $\tilde p\propto\xi$ up to a logarithmic factor. The corona therefore contains the fraction $y_c\propto\tilde v_c^{-k}$ of the ablated mass. The radiation that feeds the ablation crosses this layer. By Eq.~\eqref{eq:Q}, a flux that varies little across the layer requires a drop of the radiation energy
+\begin{equation}
+\delta W\propto y_c\,\tilde v_c^{-\lambda}\propto\tilde v_c^{-(k+\lambda)}.\label{eq:dW}
+\end{equation}
+When the corona decouples, its opacity and the heat that it absorbs change by a factor of order one, and so does this drop. The interior then sees a surface temperature that differs from the imposed one by an amount of order $\delta W$. The change of the pressure at $y_c$ has a much weaker effect. The trajectories diverge from the separatrix toward the surface, so that a change of order one in the pressure at $y_c$ requires a change of $\tilde p_f$ of order $y_c^{\,3}$ only. The departure from equilibrium at the heat front is thus
+\begin{equation}
+1-\frac{\tilde p_f}{\tilde p_f^{\,\rm eq}}\propto L^{-\nu},\qquad \nu=\frac{1-\mu+\lambda}{\lambda_P+\mu},\label{eq:exponent}
+\end{equation}
+up to logarithms, provided that $\nu<1$. If $\nu>1$ the corona contributes less than the interior, and the approach is regular, as $1/L$. With Eq.~\eqref{eq:lambdaP} the exponent of the self-similar family is $\nu=(1-\mu+\lambda)\,\cv/[1+\tau(4-\alpha_P-\beta)]$.
+
+For gold at $\tau=0$ this gives $\nu=53/96=0.552$, close to the numerical values. The exponent does not depend on $\alpha_P$, and it varies with the drive and the material. We computed families for gold with $\tau=0.05$ and $-0.1$, for gold with $\alpha_P=0$, and for the copper of Ref.~\onlinecite{ramot2026generalized}. Figure~\ref{fig:family}(c) shows that Eq.~\eqref{eq:exponent} predicts all of them, from $0.47$ to $0.75$, within $15\%$. The numerical exponents are slightly larger, as expected from the logarithmic factors and from the $1/L$ contribution of the interior. The ratio of the departure of the ablation pressure to $\delta W$ itself, computed from the equilibrium profile at $y_c$, varies by less than $20\%$ between $L=10^3$ and $10^6$, while the departure varies by a factor of $50$.
+
+\subsection{Complete solution and comparison with simulations\label{subsec:complete_sim}}
+We computed the complete flow for $\rho_0=0.0539$~g/cm$^3$ (with $x$ in cm), for which $\epsilon\simeq0.25$, and simulated it with the two-temperature Lagrangian diffusion code of Ref.~\onlinecite{ramot2026generalized}. The Planck opacity of Eq.~\eqref{eq:material} is used in the exchange term and the Rosseland opacity in the diffusion coefficient. The radiation temperature at the surface is 100~eV, the target is initially at 30~K, and the runs end at 0.25~ns. The simulation keeps the energy of the radiation and its time derivative, which the model neglects.
+
+Figure~\ref{fig:coupled} and Table~\ref{tab:coupled} show the results for $L=10^2$, $10^3$ and $10^4$. The simulations and the solution cannot be distinguished in the figure, from the corona to the shock. For $y=m/m_f$ between $0.01$ and $0.97$ the rms deviations of the matter temperature, the radiation temperature and the pressure are at most $0.06\%$, and the largest is $0.2\%$. At $y=10^{-3}$ the matter temperature is higher in the simulation by $0.4\%$ and the pressure by $1.1$--$1.4\%$. There the energy density of the radiation is no longer negligible compared with that of the matter. The position of the heat front, defined by $T_m=0.3T_s$, agrees to $0.02\%$. The shock mass in the simulations is lower by $0.1\%$ with $1200$ cells and by $0.03$--$0.05\%$ with $2200$ cells, the runs used in the table.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig_coupled}
+\caption{The complete two-temperature solution for gold with $\rho=\rho_0x^{-100/199}$ and $\kappa_P\propto\rho^{89/50}T^{-3/2}$, for three values of the coupling constant, and the simulations at 0.25~ns, scaled to 1~ns with the exact exponents. (a)--(c) Matter and radiation temperature. (d)--(f) Pressure. The dotted line is the heat front.}
+\label{fig:coupled}
+\end{figure*}
+
+\begin{table}[t]
+\caption{The complete solution for gold at a surface temperature of 1~HeV (100~eV), $\rho=0.05392\,(x/{\rm cm})^{-100/199}$~g/cm$^3$ and $\kappa_P=\kappa_0^P(T/{\rm HeV})^{-3/2}\rho^{89/50}$, with $\kappa_0^P$ in cm$^2$/g and $\rho$ in g/cm$^3$. The other material parameters are those of gold in Ref.~\onlinecite{ramot2026generalized}. Masses (mg/cm$^2$) and the pressure ahead of the front (Mbar) are given at 1~ns and vary as $t^{33/64}$ and $t^{-43/96}$. The last two rows give the simulation relative to the solution.}
+\label{tab:coupled}
+\begin{poftable}{lccc}
+$L$ & $10^2$ & $10^3$ & $10^4$\\
+\hline\noalign{\vskip 1.5pt}
+$\kappa_0^P$ & $3.136\times10^3$ & $3.136\times10^4$ & $3.136\times10^5$\\
+$m_f$ & 0.9553 & 0.9949 & 1.0208\\
+$m_s$ & 3.806 & 3.999 & 4.064\\
+$p_+$ & 2.188 & 2.540 & 2.667\\
+$\epsilon$ & 0.2510 & 0.2488 & 0.2512\\
+$m_f$ relative to $V_+=0$ & 1.0139 & 1.0137 & 1.0141\\
+sim./solution, heat front & 1.0002 & 1.0001 & 1.0001\\
+sim./solution, shock mass & 0.9997 & 0.9996 & 0.9995\\
+\end{poftable}
+\end{table}
+
+The table also shows that the heat front is $1.4\%$ ahead of its position in the ablated region alone, for the three values of $L$. This is the effect of the enthalpy of the matter that the front swallows, found in Ref.~\onlinecite{ramot2026beyond} for the equilibrium problem. It does not depend on the coupling.
+
+\subsection{Uniform target\label{subsec:uniform}}
+For other density profiles the ablated region can be patched to a piston-driven shock, with an error that is of first order in $\epsilon$. We simulated uniform gold with $\rho_0=19.32$~g/cm$^3$, which is Test~1 of Ref.~\onlinecite{ramot2026generalized} with the Planck opacity of Table~\ref{tab:coupled}. Table~\ref{tab:uniform} shows that the shock mass is $1.1$--$2.2\%$ below the patched solution, and that the heat front is $0.3$--$1.2\%$ ahead. The first-order corrections of Ref.~\onlinecite{ramot2026beyond}, computed for the equilibrium problem and applied here without change, reduce these differences to at most $0.4\%$ for $L\geq10^3$ and $0.8\%$ for $L=10^2$. The two small effects, the finite mass ratio and the departure from equilibrium, can therefore be treated separately to a good approximation.
+
+\begin{table}[t]
+\caption{Uniform gold, Test~1 of Ref.~\onlinecite{ramot2026generalized} with the Planck opacity of Table~\ref{tab:coupled}: simulation relative to the patched two-temperature solution, without and with the first-order corrections of Ref.~\onlinecite{ramot2026beyond}.}
+\label{tab:uniform}
+\begin{poftable}{lccccc}
+ & & \multicolumn{2}{c}{shock mass} & \multicolumn{2}{c}{heat front}\\
+$L$ & $t$ [ns] & patched & corrected & patched & corrected\\
+\hline\noalign{\vskip 1.5pt}
+$10^2$ & 0.5 & 0.985 & 1.008 & 1.012 & 1.005\\
+ & 2 & 0.989 & 1.005 & 1.008 & 1.004\\
+$10^3$ & 0.5 & 0.981 & 1.004 & 1.009 & 1.003\\
+ & 2 & 0.986 & 1.002 & 1.006 & 1.002\\
+$10^4$ & 0.5 & 0.978 & 1.001 & 1.007 & 1.001\\
+ & 2 & 0.984 & 1.000 & 1.003 & 0.999\\
+\end{poftable}
+\end{table}
+
+\section{General opacities\label{sec:general}}
+\subsection{Temperature gap in the interior\label{subsec:gap}}
+When $\eL\neq0$, the departure from equilibrium varies in time as $1/\Lambda\propto t^{-\eL}$. For real opacities the approach to equilibrium is regular. In gold with $\kappa_P=\kappa_R$, Eq.~\eqref{eq:exponent} gives $\nu=3.1$, and the corona, whose absorption falls slowly with density, does not control the solution. To first order in $1/\Lambda$ the matter is heated at the rate given by the equilibrium solution, and the exchange term must supply it. Hence
+\begin{equation}
+\frac{T_r-T_m}{T_r}\simeq\frac{-\partial_ms}{4c\kappa_PaT^4},\label{eq:slaved}
+\end{equation}
+where the right side is evaluated on the equilibrium solution.
+
+We tested Eq.~\eqref{eq:slaved} on uniform gold with $\kappa_P=\chi\kappa_R$ and $\tau=10/23$. This drive is the uniform-density end of the critical line, the case of Garnier \emph{et al.}\cite{garnier2006self}, so that the hydrodynamics is self-similar and the multiplier $\chi$ and the time enter only through $\Lambda=112\,\chi\,(t/{\rm ns})^{32/23}$, the median of $\Lambda_{\rm loc}$. Figure~\ref{fig:gap}(a) compares the gap at 0.25~ns for $\rho_0=2$~g/cm$^3$ and $\Lambda$ between $16$ and $1600$. Equation~\eqref{eq:slaved} holds to $7\%$ up to $m/m_f=0.7$ for all four couplings. It fails near the front, where the heating rate stays finite while $\kappa_PT^4\propto T^{5/2}$ vanishes, so that the predicted gap diverges.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig_gap}
+\caption{Uniform gold with $\kappa_P=\chi\kappa_R$ and $\tau=10/23$, at 0.25~ns, for four values of $\Lambda$. (a) Relative difference between the radiation and matter temperatures in the simulations (solid) and Eq.~\eqref{eq:slaved} (dashed). (b) Ratio of the temperatures across the heat front in the simulations (symbols) and in the precursor, Eq.~\eqref{eq:precursor} (lines).}
+\label{fig:gap}
+\end{figure*}
+
+\subsection{Temperature gap at the heat front\label{subsec:gapfront}}
+Near the front the gap is given by the precursor, Eq.~\eqref{eq:precursor}. With $\kappa_P=\chi\kappa_R$ the opacity drops out of the equation, and $B=3j^2/(\chi c^2)$ is constant. The mass flux $j$ and the state $(V_+,p_+)$ of the incoming matter are taken from the equilibrium solution of Ref.~\onlinecite{ramot2026beyond}, and there is no adjustable parameter. Figure~\ref{fig:gap}(b) shows the ratio $T_r/T_m$ across the front. For $0.3\leq T_m/T_s\leq0.6$ the precursor agrees with the simulations to $0.6\%$ for all four couplings, although the ratio reaches $1.55$. At lower matter temperatures, where the incoming matter is about to be heated and the simulation has only a few cells, the agreement is within $6\%$. The finite temperature and volume of the incoming matter are essential here. With $V_+=0$ the ratio would increase without bound toward the foot of the front.
+
+\subsection{How the shock forgets non-equilibrium\label{subsec:memory}}
+At early times the ablation pressure is lower than in equilibrium, and the shock lags behind. The response of the shock mass to a perturbation of the drive was derived in Ref.~\onlinecite{ramot2026beyond}. If the pressure is changed by $\delta p/p\propto t^{-q}$ relative to $p\propto t^{\cp}$, then
+\begin{equation}
+\frac{\delta m_s}{m_s}=\frac{1-\omega}{2-\omega}\,\frac{(1+\cp)(2+\cp)}{(1+\cp-q)(2+\cp-q)}\,\frac{\delta p}{p}\label{eq:K}
+\end{equation}
+for $q<1+\cp$. Here $q=\eL$. Two regimes follow. If $\eL<1+\cp$, the deficit of the shock mass is local, in the sense that it follows the present departure from equilibrium,
+\begin{equation}
+\frac{\delta m_s}{m_s}\propto\frac{1}{\Lambda},\label{eq:local}
+\end{equation}
+with an amplification that grows as $\eL$ approaches $1+\cp$. If $\eL>1+\cp$, the impulse that was missing at the time $t_1$ at which $\Lambda\sim1$ exceeds all the later ones. The shock then keeps a memory of this time,
+\begin{equation}
+\frac{\delta m_s}{m_s}\propto\left(\frac{t_1}{t}\right)^{1+\cp}\propto\Lambda^{-(1+\cp)/\eL},\label{eq:memory}
+\end{equation}
+which decays more slowly than the departure from equilibrium that caused it.
+
+The two drives considered here fall on different sides of this boundary. For $\tau=10/23$, $\eL=32/23$ is smaller than $1+\cp=39/23$. For $\tau=0$, $\eL=79/96$ is larger than $1+\cp=53/96$. Figure~\ref{fig:memory} shows the deficit of the shock mass in simulations with $\kappa_P=\chi\kappa_R$, relative to the same problem with $\chi=1000$. In both cases the results for different couplings fall on one curve as a function of $\Lambda$. For $\tau=10/23$ this is exact, because the hydrodynamics is self-similar. The deficit decreases as $\Lambda^{-1}$ for $\Lambda>100$. For $\tau=0$, the uniform gold of Test~1, it decreases as $\Lambda^{-0.68}$ to $\Lambda^{-0.74}$ between $\Lambda=100$ and $3000$, against $-53/79=-0.67$ in Eq.~\eqref{eq:memory}. In terms of time, the deficit for $\chi=1$ decays as $t^{-0.59}$ over more than a decade, while the departure of the ablated plasma from equilibrium decays as $t^{-0.82}$. At 10~ns, when $\Lambda\simeq670$ and the two temperatures agree to better than $0.1\%$ in most of the plasma, the shock is still $0.8\%$ behind.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig_memory}
+\caption{Deficit of the shock mass due to the departure from equilibrium in uniform gold with $\kappa_P=\chi\kappa_R$, relative to a simulation with $\chi=1000$, as a function of $\Lambda$. Each curve is one simulation followed in time. (a) $\tau=10/23$, $\rho_0=2$~g/cm$^3$. (b) $\tau=0$, $\rho_0=19.32$~g/cm$^3$ (Test~1). Dashed lines: the slopes of Eqs.~\eqref{eq:local} and~\eqref{eq:memory}. The dotted line in (b) is the slope of a local decay.}
+\label{fig:memory}
+\end{figure*}
+
+This rule applies to any effect that weakens or strengthens the drive at early times, and it can be evaluated from the exponents alone. For a benchmark it means that a comparison with an equilibrium solution at late times is still sensitive to the treatment of the early stage, if $\eL>1+\cp$.
+
+\section{Relation to steady ablation\label{sec:zhu}}
+Zhu \emph{et al.}\cite{zhu2026subsonic} described the ablation of a low-$Z$ plasma by a steady zone in the frame of the front, which connects the shocked matter to an isothermal corona. Their two equations for the matter and radiation temperatures combine into one equation in the plane of these variables. Equation~\eqref{eq:precursor} has the same structure, for the equation of state and the opacities of Eq.~\eqref{eq:material} and for incoming matter of finite temperature and volume. It depends on the mass flux only through $B\propto j^2\kappa_R/\kappa_P$. A front of a given structure therefore has $j\propto(\kappa_P/\kappa_R)^{1/2}$, which is the scaling that they found for the ablation rate.
+
+The present solution differs from the steady model in two ways. The first is that the zone behind the front is not steady. The mass flux and the pressure are determined by the time-dependent diffusion of radiation through the whole ablated region, and the precursor only adjusts to them. The second is the corona. In our solution it is not isothermal. For a Planck opacity that decreases with density, the plasma decouples from the radiation at the specific volume of Eq.~\eqref{eq:vc}, and its temperature falls well below $T_s$. The sonic point is then determined by the adiabatic and not by the isothermal sound speed. Whether the corona is isothermal depends on the density exponent of the Planck opacity as well as on the coupling.
+
+\section{Conclusion\label{sec:conclusion}}
+We have derived self-similar solutions of the subsonic Marshak wave in which matter and radiation have different temperatures. The ablated region is self-similar when the relaxation time is proportional to the time, which fixes the density exponent of the Planck opacity through Eq.~\eqref{eq:lambdaP}. When the initial density follows the critical power law of Eq.~\eqref{eq:omegastar}, the complete flow is self-similar, including the heat front and the shock. In gold at a constant surface temperature, simulations reproduce the temperatures and the pressure of this solution to an rms of $0.06\%$, the heat front to $0.02\%$ and the shock mass to $0.1\%$. The solution is specified by the parameters of Table~\ref{tab:coupled}, and we propose it as a benchmark for two-temperature radiation hydrodynamics in the subsonic regime. It complements the supersonic non-equilibrium benchmarks of Refs.~\onlinecite{krief2024self} and~\onlinecite{derei2024non}.
+
+The solutions approach equilibrium more slowly than the inverse of the coupling. The rate is set by the corona, which remains decoupled at any coupling, and is given by the exponent $\nu=(1-\mu+\lambda)/(\lambda_P+\mu)$ when it is smaller than one. This result agrees with solutions for several drives, opacities and materials.
+
+For general opacities, the temperature gap follows from the equilibrium solution in the interior, and from a steady precursor at the heat front. The shock forgets the early departure from equilibrium at a rate that depends on the exponents alone. If $\Lambda\propto t^{\eL}$ grows faster than the impulse of the drive, $\eL>1+\cp$, the shock retains a memory of the early stage that decays as $t^{-(1+\cp)}$. This is the case for gold at a constant surface temperature, and it explains why the shock of the benchmark of Ref.~\onlinecite{ramot2026generalized} lags behind the equilibrium solution long after the plasma has reached equilibrium. A quantitative theory of the amplitude of this memory requires a treatment of the stage $\Lambda\lesssim1$, in which the heat front is not yet ablative. Extensions to several radiation groups and to radiation transport would show how these results change when the diffusion approximation fails in the corona.
+
+\section*{Author declarations}
+\subsection*{Conflict of interest}
+The authors have no conflicts to disclose.
+
+\section*{Data availability}
+The data that support the findings of this study are available from the corresponding author upon reasonable request.
+
+\nocite{aip42Control}
+\bibliography{aipcontrol,datab,followup}
+\end{document}
